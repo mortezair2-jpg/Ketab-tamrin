@@ -39,11 +39,12 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const files=[{from:1,to:30,url:'./Farsi-1-60-1-30.pdf'},{from:31,to:60,url:'./Farsi-1-60-31-60.pdf'},{from:61,to:120,url:'./Farsi-61-120.pdf'}];
-let page=1,scale=1,pdf=null,pdfUrl='',pageText='',recognition=null,spoken='',ocrBusy=false;
+let page=1,scale=1,pdf=null,pdfUrl='',pageText='',recognition=null,spoken='',ocrBusy=false,currentPdfPage=null,lessonTextCache=new Map();
 const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
 function source(n){return files.find(f=>n>=f.from&&n<=f.to)}
 function words(t){return String(t||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[،؛:!?؟.,()[\]{}«»“”ـ]/g,' ').split(/\s+/).filter(Boolean)}
 function normalize(t){return words(t).map(w=>w.replace(/[^\u0600-\u06FF]/g,'')).filter(Boolean)}
+function textQuality(t){const s=String(t||''),w=normalize(s),faChars=(s.match(/[\u0600-\u06FF]/g)||[]).length,letters=(s.match(/[\p{L}]/gu)||[]).length;return {words:w.length,faChars,good:w.length>=3&&faChars>=12&&(!letters||faChars/letters>=.55)}}
 async function loadPage(){
  $('pageTitle').textContent='صفحه '+fa(page)+' از ۱۲۰';$('counter').textContent=fa(page)+' / ۱۲۰';$('prev').disabled=page===1;$('next').disabled=page===120;
  $('loading').hidden=false;$('loading').textContent='در حال بارگذاری صفحه '+fa(page);$('pageCanvas').hidden=true;pageText='';spoken='';$('transcript').textContent='هنوز چیزی ضبط نشده است.';$('result').textContent='بعد از خواندن علی، اشتباه‌ها و واژه‌های جاافتاده اینجا مشخص می‌شوند.';
@@ -51,22 +52,34 @@ async function loadPage(){
  if(!window.pdfjsLib)throw Error('کتاب‌خوان PDF بارگذاری نشد؛ اتصال اینترنت را بررسی کن.');
  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
  const f=source(page);if(pdfUrl!==f.url){if(pdf)pdf.destroy();pdf=await pdfjsLib.getDocument(f.url).promise;pdfUrl=f.url}
- const p=await pdf.getPage(page-f.from+1),base=p.getViewport({scale:1}),width=Math.min($('pageCanvas').parentElement.clientWidth-16,base.width),v=p.getViewport({scale:width/base.width*scale}),c=$('pageCanvas'),ctx=c.getContext('2d');
+ const p=await pdf.getPage(page-f.from+1);currentPdfPage=p;const base=p.getViewport({scale:1}),width=Math.min($('pageCanvas').parentElement.clientWidth-16,base.width),v=p.getViewport({scale:width/base.width*scale}),c=$('pageCanvas'),ctx=c.getContext('2d');
  c.width=Math.floor(v.width*devicePixelRatio);c.height=Math.floor(v.height*devicePixelRatio);c.style.width=v.width+'px';c.style.height=v.height+'px';
  await p.render({canvasContext:ctx,viewport:v,transform:devicePixelRatio===1?null:[devicePixelRatio,0,0,devicePixelRatio,0,0]}).promise;c.hidden=false;$('loading').hidden=true;
- const tc=await p.getTextContent();pageText=tc.items.map(x=>x.str||'').join(' ').trim();
- $('pageStatus').textContent=normalize(pageText).length>4?'متن درس آماده است. اگر متن این صفحه ناقص باشد، هنگام خواندن از OCR کمک گرفته می‌شود.':'متن چاپی قابل استخراج نیست؛ هنگام خواندن، متن از تصویر صفحه تشخیص داده می‌شود.';
+ const tc=await p.getTextContent();pageText=tc.items.map(x=>x.str||'').join(' ').replace(/\s+/g,' ').trim();lessonTextCache.delete(page);
+ const q=textQuality(pageText);$('pageStatus').textContent=q.good?'متن PDF استخراج شد؛ کیفیت آن هنگام استفاده دوباره بررسی می‌شود.':'لایه متنی PDF ناقص یا نامعتبر است؛ متن از تصویر صفحه استخراج خواهد شد.';
  }catch(e){$('loading').hidden=false;$('loading').textContent='بارگذاری صفحه انجام نشد: '+e.message;$('pageStatus').textContent='اتصال به فایل کتاب یا اینترنت را بررسی کن.'}
 }
 async function getLessonText(){
- if(normalize(pageText).length>4)return pageText;
- if(ocrBusy)throw Error('استخراج متن همین حالا در حال انجام است.');
- ocrBusy=true;$('voiceStatus').textContent='این صفحه تصویری است؛ در حال خواندن نوشته‌های صفحه…';
+ if(lessonTextCache.has(page))return lessonTextCache.get(page);
+ const native=pageText.trim(),quality=textQuality(native);
+ if(quality.good){lessonTextCache.set(page,native);return native}
+ if(ocrBusy)throw Error('استخراج متن همین صفحه در حال انجام است؛ چند لحظه صبر کن.');
+ if(!currentPdfPage)throw Error('صفحه کتاب هنوز آماده نشده است.');
+ ocrBusy=true;$('voiceStatus').textContent='متن PDF کامل نبود؛ در حال استخراج دقیق‌تر نوشته‌ها از تصویر صفحه…';
  try{
- if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=()=>reject(Error('موتور تشخیص متن بارگذاری نشد'));document.head.appendChild(s)})}
- const out=await Tesseract.recognize($('pageCanvas'),'fas');pageText=(out.data.text||'').trim();
- if(normalize(pageText).length<2)throw Error('متن فارسی این صفحه به اندازه کافی تشخیص داده نشد.');
- $('pageStatus').textContent='متن صفحه از تصویر استخراج شد.';return pageText;
+ if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';s.onload=resolve;s.onerror=()=>reject(Error('موتور تشخیص متن بارگذاری نشد؛ اتصال اینترنت را بررسی کن.'));document.head.appendChild(s)})}
+ const viewport=currentPdfPage.getViewport({scale:2.4}),ocrCanvas=document.createElement('canvas'),ctx=ocrCanvas.getContext('2d');
+ ocrCanvas.width=Math.ceil(viewport.width);ocrCanvas.height=Math.ceil(viewport.height);
+ await currentPdfPage.render({canvasContext:ctx,viewport}).promise;
+ const out=await Tesseract.recognize(ocrCanvas,'fas');
+ const ocrText=(out.data.text||'').replace(/\s+/g,' ').trim(),oq=textQuality(ocrText),confidence=Number(out.data.confidence||0);
+ if(!oq.good||confidence<30){
+   if(quality.good){lessonTextCache.set(page,native);$('pageStatus').textContent='OCR اطمینان کافی نداشت؛ از متن قابل‌قبول PDF استفاده شد.';return native}
+   throw Error('متن این صفحه با اطمینان کافی استخراج نشد. برای جلوگیری از اعلام اشتباه، روخوانی این صفحه ارزیابی نمی‌شود.');
+ }
+ pageText=ocrText;lessonTextCache.set(page,ocrText);
+ $('pageStatus').textContent='متن صفحه با OCR فارسی استخراج شد (اطمینان موتور: '+fa(Math.round(confidence))+'٪).';
+ return ocrText;
  }finally{ocrBusy=false}
 }
 $('readAloud').onclick=async()=>{try{const text=await getLessonText();if(!('speechSynthesis'in window))throw Error('خواندن صوتی در این مرورگر پشتیبانی نمی‌شود.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='fa-IR';u.rate=.85;u.onstart=()=>$('voiceStatus').textContent='در حال خواندن درس…';u.onend=()=>$('voiceStatus').textContent='خواندن درس تمام شد.';u.onerror=()=> $('voiceStatus').textContent='پخش صدا با مشکل روبه‌رو شد.';speechSynthesis.speak(u)}catch(e){$('voiceStatus').textContent=e.message}};
