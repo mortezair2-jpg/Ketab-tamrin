@@ -4,8 +4,8 @@ import base64
 import io
 import os
 import re
-import numpy as np
 import sys
+import numpy as np
 import tempfile
 import threading
 import unicodedata
@@ -22,11 +22,6 @@ MAX_IMAGE_BYTES = 7 * 1024 * 1024
 MODEL_CACHE = Path(os.environ.get("OCR_MODEL_CACHE", "/opt/ocr-models"))
 BINA_REPO = "Reza2kn/Bina-0.2-RizehPizeh"
 BINA_ACCEPT_SCORE = float(os.environ.get("BINA_ACCEPT_SCORE", "0.80"))
-ALLOWED_ORIGINS = [
-    "https://hamrah-farsi-ali.pages.dev",
-    "https://*.hamrah-farsi-ali.pages.dev",
-]
-
 app = FastAPI(title="Hamrah Farsi Hybrid OCR", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
@@ -84,19 +79,18 @@ def load_ocr_models() -> dict[str, Any]:
 
         MODEL_CACHE.mkdir(parents=True, exist_ok=True)
         bina_dir = MODEL_CACHE / "bina-0.2-rizehpizeh"
-        if not (bina_dir / "inference").exists():
-            snapshot_download(
-                repo_id=BINA_REPO,
-                local_dir=str(bina_dir),
-                allow_patterns=[
-                    "inference/**",
-                    "bina_text_recognition.py",
-                    "config.yml",
-                    "persian_arabic_bina02_dict.txt",
-                    "LICENSE",
-                    "MODEL_PROVENANCE.json",
-                ],
-            )
+        snapshot_download(
+            repo_id=BINA_REPO,
+            local_dir=str(bina_dir),
+            allow_patterns=[
+                "inference/**",
+                "bina_text_recognition.py",
+                "config.yml",
+                "persian_arabic_bina02_dict.txt",
+                "LICENSE",
+                "MODEL_PROVENANCE.json",
+            ],
+        )
         sys.path.insert(0, str(bina_dir))
         from bina_text_recognition import BinaTextRecognition
 
@@ -139,7 +133,8 @@ def _handwriting_boxes(detector: Any, image: Image.Image) -> list[tuple[tuple[fl
     result = results[0]
     try:
         polygons = result["dt_polys"]
-        scores = result.get("dt_scores", [])
+        scores = result.get("dt_scores")
+        score_values = list(scores) if scores is not None else []
     except Exception:
         return found
     for index, polygon in enumerate(polygons):
@@ -153,7 +148,7 @@ def _handwriting_boxes(detector: Any, image: Image.Image) -> list[tuple[tuple[fl
                 min(float(image.width), max(p[0] for p in points)),
                 min(float(image.height), max(p[1] for p in points)),
             )
-            score = float(scores[index]) if len(scores) > index else 1.0
+            score = float(score_values[index]) if len(score_values) > index else 1.0
             if box[2] - box[0] >= 3 and box[3] - box[1] >= 3:
                 found.append((box, score))
         except (TypeError, ValueError, IndexError):
