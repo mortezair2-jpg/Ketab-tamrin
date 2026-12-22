@@ -15,6 +15,7 @@
 <div class="stage"><div id="loading" class="loading">در حال باز کردن کتاب…</div><canvas id="pageCanvas" hidden></canvas></div>
 <div class="nav"><button id="prev">صفحه قبل</button><span id="counter">۱ / ۱۲۰</span><button id="next">صفحه بعد</button></div>
 <div class="status" id="pageStatus">صفحه کتاب آماده می‌شود.</div>
+<div class="status">متن استخراج‌شده از همین صفحه:</div><div id="lessonText" class="transcript">متن درس پس از استخراج در این کادر نمایش داده می‌شود.</div>
 </section>
 <section class="card">
 <div class="reading">
@@ -47,7 +48,7 @@ function normalize(t){return words(t).map(w=>w.replace(/[^\u0600-\u06FF]/g,'')).
 function textQuality(t){const s=String(t||''),w=normalize(s),faChars=(s.match(/[\u0600-\u06FF]/g)||[]).length,letters=(s.match(/[\p{L}]/gu)||[]).length;return {words:w.length,faChars,good:w.length>=3&&faChars>=12&&(!letters||faChars/letters>=.55)}}
 async function loadPage(){
  $('pageTitle').textContent='صفحه '+fa(page)+' از ۱۲۰';$('counter').textContent=fa(page)+' / ۱۲۰';$('prev').disabled=page===1;$('next').disabled=page===120;
- $('loading').hidden=false;$('loading').textContent='در حال بارگذاری صفحه '+fa(page);$('pageCanvas').hidden=true;pageText='';spoken='';$('transcript').textContent='هنوز چیزی ضبط نشده است.';$('result').textContent='بعد از خواندن علی، اشتباه‌ها و واژه‌های جاافتاده اینجا مشخص می‌شوند.';
+ $('loading').hidden=false;$('loading').textContent='در حال بارگذاری صفحه '+fa(page);$('pageCanvas').hidden=true;pageText='';spoken='';$('lessonText').textContent='در حال آماده‌سازی متن این صفحه…';$('transcript').textContent='هنوز چیزی ضبط نشده است.';$('result').textContent='بعد از خواندن علی، اشتباه‌ها و واژه‌های جاافتاده اینجا مشخص می‌شوند.';
  try{
  if(!window.pdfjsLib)throw Error('کتاب‌خوان PDF بارگذاری نشد؛ اتصال اینترنت را بررسی کن.');
  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -56,13 +57,13 @@ async function loadPage(){
  c.width=Math.floor(v.width*devicePixelRatio);c.height=Math.floor(v.height*devicePixelRatio);c.style.width=v.width+'px';c.style.height=v.height+'px';
  await p.render({canvasContext:ctx,viewport:v,transform:devicePixelRatio===1?null:[devicePixelRatio,0,0,devicePixelRatio,0,0]}).promise;c.hidden=false;$('loading').hidden=true;
  const tc=await p.getTextContent();pageText=tc.items.map(x=>x.str||'').join(' ').replace(/\s+/g,' ').trim();lessonTextCache.delete(page);
- const q=textQuality(pageText);$('pageStatus').textContent=q.good?'متن PDF استخراج شد؛ کیفیت آن هنگام استفاده دوباره بررسی می‌شود.':'لایه متنی PDF ناقص یا نامعتبر است؛ متن از تصویر صفحه استخراج خواهد شد.';
+ const q=textQuality(pageText);$('lessonText').textContent=q.good?pageText:'متن قابل‌اعتماد از لایه PDF به دست نیامد؛ هنگام خواندن یا گوش‌دادن، OCR فارسی اجرا می‌شود.';$('pageStatus').textContent=q.good?'متن PDF استخراج شد؛ کیفیت آن هنگام استفاده دوباره بررسی می‌شود.':'لایه متنی PDF ناقص یا نامعتبر است؛ متن از تصویر صفحه استخراج خواهد شد.';
  }catch(e){$('loading').hidden=false;$('loading').textContent='بارگذاری صفحه انجام نشد: '+e.message;$('pageStatus').textContent='اتصال به فایل کتاب یا اینترنت را بررسی کن.'}
 }
 async function getLessonText(){
  if(lessonTextCache.has(page))return lessonTextCache.get(page);
  const native=pageText.trim(),quality=textQuality(native);
- if(quality.good){lessonTextCache.set(page,native);return native}
+ if(quality.good){lessonTextCache.set(page,native);$('lessonText').textContent=native;return native}
  if(ocrBusy)throw Error('استخراج متن همین صفحه در حال انجام است؛ چند لحظه صبر کن.');
  if(!currentPdfPage)throw Error('صفحه کتاب هنوز آماده نشده است.');
  ocrBusy=true;$('voiceStatus').textContent='متن PDF کامل نبود؛ در حال استخراج دقیق‌تر نوشته‌ها از تصویر صفحه…';
@@ -74,10 +75,10 @@ async function getLessonText(){
  const out=await Tesseract.recognize(ocrCanvas,'fas');
  const ocrText=(out.data.text||'').replace(/\s+/g,' ').trim(),oq=textQuality(ocrText),confidence=Number(out.data.confidence||0);
  if(!oq.good||confidence<30){
-   if(quality.good){lessonTextCache.set(page,native);$('pageStatus').textContent='OCR اطمینان کافی نداشت؛ از متن قابل‌قبول PDF استفاده شد.';return native}
+   if(quality.good){lessonTextCache.set(page,native);$('lessonText').textContent=native;$('pageStatus').textContent='OCR اطمینان کافی نداشت؛ از متن قابل‌قبول PDF استفاده شد.';return native}
    throw Error('متن این صفحه با اطمینان کافی استخراج نشد. برای جلوگیری از اعلام اشتباه، روخوانی این صفحه ارزیابی نمی‌شود.');
  }
- pageText=ocrText;lessonTextCache.set(page,ocrText);
+ pageText=ocrText;lessonTextCache.set(page,ocrText);$('lessonText').textContent=ocrText;
  $('pageStatus').textContent='متن صفحه با OCR فارسی استخراج شد (اطمینان موتور: '+fa(Math.round(confidence))+'٪).';
  return ocrText;
  }finally{ocrBusy=false}
