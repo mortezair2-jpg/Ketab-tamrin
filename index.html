@@ -34,13 +34,12 @@
 <div class="legend"><span><i class="dot" style="background:#16845b"></i>درست</span><span><i class="dot" style="background:#b42335"></i>اشتباه‌خوانده‌شده</span><span><i class="dot" style="background:#d89a35"></i>جاافتاده از متن</span></div>
 </section>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
 const files=[{from:1,to:30,url:'https://raw.githubusercontent.com/mortezair2-jpg/Ketab-tamrin/main/Farsi-1-60-1-30.pdf'},{from:31,to:60,url:'https://raw.githubusercontent.com/mortezair2-jpg/Ketab-tamrin/main/Farsi-1-60-31-60.pdf'},{from:61,to:120,url:'https://raw.githubusercontent.com/mortezair2-jpg/Ketab-tamrin/main/Farsi-61-120.pdf'}];
-let page=1,scale=1,pdf=null,pdfUrl='',pageText='',recognition=null,spoken='',ocrBusy=false,currentPdfPage=null,lessonTextCache=new Map(),ocrWorker=null,readQueueToken=0,pageRenderTask=null,loadToken=0;
+let pdfjsLib=null,page=1,scale=1,pdf=null,pdfUrl='',pageText='',recognition=null,spoken='',ocrBusy=false,currentPdfPage=null,lessonTextCache=new Map(),ocrWorker=null,readQueueToken=0,pageRenderTask=null,loadToken=0;
 const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
 function source(n){return files.find(f=>n>=f.from&&n<=f.to)}
 function words(t){return String(t||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[،؛:!?؟.,()[\]{}«»“”ـ]/g,' ').split(/\s+/).filter(Boolean)}
@@ -53,9 +52,8 @@ async function loadPage(){
  $('pageTitle').textContent='صفحه '+fa(page)+' از ۱۲۰';$('counter').textContent=fa(page)+' / ۱۲۰';$('prev').disabled=page===1;$('next').disabled=page===120;
  $('loading').hidden=false;$('loading').textContent='در حال بارگذاری صفحه '+fa(page);$('pageCanvas').hidden=true;pageText='';spoken='';$('lessonText').textContent='در حال آماده‌سازی متن این صفحه…';$('transcript').textContent='هنوز چیزی ضبط نشده است.';$('result').textContent='بعد از خواندن علی، اشتباه‌ها و واژه‌های جاافتاده اینجا مشخص می‌شوند.';
  try{
- if(!window.pdfjsLib)throw Error('کتاب‌خوان PDF بارگذاری نشد؛ اتصال اینترنت را بررسی کن.');
- pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
- const f=source(page);if(pdfUrl!==f.url){if(pdf)await pdf.destroy();pdf=null;pdfUrl='';const task=pdfjsLib.getDocument({url:f.url,cMapUrl:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',cMapPacked:true,standardFontDataUrl:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/',useSystemFonts:true,disableFontFace:false,isEvalSupported:false});pdf=await task.promise;pdfUrl=f.url}
+ if(!pdfjsLib){pdfjsLib=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/build/pdf.min.mjs');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/build/pdf.worker.min.mjs';}
+ const f=source(page);if(pdfUrl!==f.url){if(pdf)await pdf.destroy();pdf=null;pdfUrl='';const task=pdfjsLib.getDocument({url:f.url,wasmUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/wasm/',iccUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/iccs/',cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/cmaps/',cMapPacked:true,standardFontDataUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/standard_fonts/',useSystemFonts:true,disableFontFace:false,isEvalSupported:false,isImageDecoderSupported:false});pdf=await task.promise;pdfUrl=f.url}
  const p=await pdf.getPage(page-f.from+1);if(renderToken!==loadToken)return;currentPdfPage=p;const base=p.getViewport({scale:1}),availableWidth=Math.max(1,$('pageCanvas').parentElement.clientWidth-16),fitScale=Math.min(availableWidth/base.width,1),v=p.getViewport({scale:fitScale*scale}),c=$('pageCanvas'),ctx=c.getContext('2d');
  const dpr=Math.max(1,window.devicePixelRatio||1);c.width=Math.ceil(v.width*dpr);c.height=Math.ceil(v.height*dpr);c.style.width=v.width+'px';c.style.height=v.height+'px';ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,c.width,c.height);
  pageRenderTask=p.render({canvasContext:ctx,viewport:v,transform:dpr===1?null:[dpr,0,0,dpr,0,0],background:'#ffffff'});await pageRenderTask.promise;pageRenderTask=null;if(renderToken!==loadToken)return;c.hidden=false;$('loading').hidden=true;
