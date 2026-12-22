@@ -62,6 +62,7 @@ def decode_data_url(value: str) -> Image.Image:
 def normalize_for_compare(value: str) -> str:
     value = unicodedata.normalize("NFKC", value or "")
     value = value.replace("ي", "ی").replace("ك", "ک").replace("\u0640", "")
+    value = re.sub(r"[\u064B-\u065F\u0670]", "", value)
     return re.sub(r"\s+", " ", value).strip()
 
 
