@@ -74,9 +74,9 @@ async function getLessonText(){
  await currentPdfPage.render({canvasContext:ctx,viewport}).promise;
  const out=await Tesseract.recognize(ocrCanvas,'fas');
  const ocrText=(out.data.text||'').replace(/\s+/g,' ').trim(),oq=textQuality(ocrText),confidence=Number(out.data.confidence||0);
- if(!oq.good||confidence<30){
+ if(!oq.good||confidence<50){
    if(quality.good){lessonTextCache.set(page,native);$('lessonText').textContent=native;$('pageStatus').textContent='OCR اطمینان کافی نداشت؛ از متن قابل‌قبول PDF استفاده شد.';return native}
-   throw Error('متن این صفحه با اطمینان کافی استخراج نشد. برای جلوگیری از اعلام اشتباه، روخوانی این صفحه ارزیابی نمی‌شود.');
+   $('lessonText').textContent='متن این صفحه با دقت کافی استخراج نشد.';$('pageStatus').textContent='OCR اطمینان کافی ندارد؛ برای جلوگیری از خواندن یا ارزیابی اشتباه، این صفحه متوقف شد.';throw Error('متن این صفحه با اطمینان کافی استخراج نشد؛ روخوانی آن ارزیابی نمی‌شود.');
  }
  pageText=ocrText;lessonTextCache.set(page,ocrText);$('lessonText').textContent=ocrText;
  $('pageStatus').textContent='متن صفحه با OCR فارسی استخراج شد (اطمینان موتور: '+fa(Math.round(confidence))+'٪).';
