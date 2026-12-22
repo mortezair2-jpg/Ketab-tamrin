@@ -49,7 +49,7 @@ def decode_data_url(value: str) -> Image.Image:
     match = re.fullmatch(r"data:image/(?:png|jpeg|jpg|webp);base64,([A-Za-z0-9+/=\r\n]+)", value)
     if not match:
         raise ValueError("فرمت تصویر ارسالی معتبر نیست.")
-    raw = base64.b64decode(re.sub(r"\\s+", "", match.group(1)), validate=True)
+    raw = base64.b64decode(re.sub(r"\s+", "", match.group(1)), validate=True)
     if not raw or len(raw) > MAX_IMAGE_BYTES:
         raise ValueError("حجم تصویر خالی یا بیش از ۷ مگابایت است.")
     image = Image.open(io.BytesIO(raw))
