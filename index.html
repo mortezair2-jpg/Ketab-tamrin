@@ -86,9 +86,13 @@ function align(expected,actual){
 function compare(){
  const exp=normalize(pageText),got=normalize(spoken);if(!exp.length){$('result').textContent='متن مرجع درس موجود نیست؛ این صفحه را نمی‌توان ارزیابی کرد.';return}
  if(!got.length){$('result').textContent='صدای علی به متن تبدیل نشد. مجوز میکروفون و پشتیبانی فارسی مرورگر را بررسی کن.';return}
- const items=align(exp,got);$('result').innerHTML=items.map(x=>'<span class="'+x.c+'" title="'+(x.c==='bad'?'واژه مورد انتظار: '+(x.expected||''):x.c==='miss'?'این واژه از متن جا افتاده است':'درست')+'">'+x.t+'</span>').join(' ');
- const wrong=items.filter(x=>x.c!=='ok').length;
- $('voiceStatus').textContent=wrong?'بررسی تمام شد؛ '+fa(wrong)+' مورد نیاز به تمرین دوباره دارد. روی واژه‌های رنگی بزن تا توضیحشان را ببینی.':'آفرین! واژه‌های گفته‌شده با متن درس مطابقت داشتند.';
+ const items=align(exp,got),box=$('result');box.replaceChildren();items.forEach(x=>{const span=document.createElement('span');span.className=x.c;span.textContent=x.t;span.title=x.c==='bad'?'واژه مورد انتظار: '+(x.expected||''):x.c==='miss'?'این واژه از متن جا افتاده است':'درست';box.appendChild(span);box.appendChild(document.createTextNode(' '))});
+ const issues=items.filter(x=>x.c!=='ok'),wrong=issues.length;
+ if(!wrong){$('voiceStatus').textContent='آفرین! واژه‌های گفته‌شده با متن درس مطابقت داشتند.';return}
+ const notes=issues.map(x=>x.c==='miss'?'کلمه '+x.t+' از متن جا افتاد.':x.expected==='واژه اضافه'?'کلمه '+x.t+' اضافه گفته شد.':'به جای '+x.expected+'، '+x.t+' گفته شد.');
+ const detail=document.createElement('p');detail.textContent=notes.join(' ');box.appendChild(detail);
+ $('voiceStatus').textContent='بررسی تمام شد؛ '+fa(wrong)+' مورد نیاز به تمرین دوباره دارد. اصلاح‌ها را هم می‌خوانم.';
+ if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(notes.join(' '));u.lang='fa-IR';u.rate=.85;speechSynthesis.speak(u)}
 }
 $('result').addEventListener('click',e=>{const el=e.target.closest('span');if(!el)return;const c=el.className;$('voiceStatus').textContent=c==='miss'?'این واژه در متن کتاب هست اما هنگام روخوانی گفته نشده است.':c==='bad'?'این واژه با متن کتاب مطابقت ندارد.':'این واژه درست خوانده شده است.'});
 $('listen').onclick=async()=>{try{await getLessonText();const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)throw Error('این مرورگر تشخیص گفتار فارسی را پشتیبانی نمی‌کند. برای این قابلیت از مرورگر سازگار استفاده کن.');if(recognition){try{recognition.stop()}catch(e){}}
