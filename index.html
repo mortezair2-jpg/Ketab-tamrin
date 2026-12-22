@@ -45,7 +45,7 @@ const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
 function source(n){return files.find(f=>n>=f.from&&n<=f.to)}
 function words(t){return String(t||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[،؛:!?؟.,()[\]{}«»“”ـ]/g,' ').split(/\s+/).filter(Boolean)}
 function normalize(t){return words(t).map(w=>w.replace(/[^\u0600-\u06FF]/g,'')).filter(Boolean)}
-function textQuality(t){const s=String(t||''),w=normalize(s),faChars=(s.match(/[\u0600-\u06FF]/g)||[]).length,letters=(s.match(/[\p{L}]/gu)||[]).length;return {words:w.length,faChars,good:w.length>=3&&faChars>=12&&(!letters||faChars/letters>=.55)}}
+function textQuality(t){const s=String(t||''),w=normalize(s),faChars=(s.match(/[\u0600-\u06FF]/g)||[]).length,letters=(s.match(/[\p{L}]/gu)||[]).length,badGlyphs=(s.match(/[\uFFFD\uE000-\uF8FF]/g)||[]).length;return {words:w.length,faChars,badGlyphs,good:w.length>=3&&faChars>=12&&badGlyphs===0&&(!letters||faChars/letters>=.55)}}
 async function loadPage(){
  $('pageTitle').textContent='صفحه '+fa(page)+' از ۱۲۰';$('counter').textContent=fa(page)+' / ۱۲۰';$('prev').disabled=page===1;$('next').disabled=page===120;
  $('loading').hidden=false;$('loading').textContent='در حال بارگذاری صفحه '+fa(page);$('pageCanvas').hidden=true;pageText='';spoken='';$('lessonText').textContent='در حال آماده‌سازی متن این صفحه…';$('transcript').textContent='هنوز چیزی ضبط نشده است.';$('result').textContent='بعد از خواندن علی، اشتباه‌ها و واژه‌های جاافتاده اینجا مشخص می‌شوند.';
