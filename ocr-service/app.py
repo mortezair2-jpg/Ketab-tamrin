@@ -143,7 +143,7 @@ def recognize_page(image: Image.Image, page_number: int | None = None) -> dict[s
             # acceptance threshold. Keep both candidates in the response for review.
             use_bina = bool(bina_text and (same or bina_score >= BINA_ACCEPT_SCORE))
             chosen = bina_text if use_bina else ketab_text
-            needs_review = bool(bina_text and ketab_text and not same and bina_score < BINA_ACCEPT_SCORE)
+            needs_review = bool(not bina_text or not ketab_text or (not same and bina_score < BINA_ACCEPT_SCORE))
             if line.start and assembled:
                 assembled.append("")
             assembled.append(chosen)
