@@ -11,8 +11,8 @@
 <body><main class="app">
 <header class="head"><h1>همراه فارسی علی</h1><p>کتاب فارسی اول · گوش می‌دهم، می‌خوانم، با هم اشتباه‌ها را پیدا می‌کنیم</p></header>
 <section class="card">
-<div class="bar"><strong id="pageTitle">صفحه ۱ از ۱۲۰</strong><div class="buttons"><button id="zoomOut">−</button><button id="zoomIn">＋</button><button id="renderMode">نمایش جایگزین</button></div></div>
-<div class="stage"><div id="loading" class="loading">در حال باز کردن کتاب…</div><iframe id="nativePdfFrame" title="نمایش مستقیم صفحه کتاب" hidden></iframe><canvas id="pageCanvas" hidden></canvas></div>
+<div class="bar"><strong id="pageTitle">صفحه ۱ از ۱۲۰</strong><div class="buttons"><button id="zoomOut">−</button><button id="zoomIn">＋</button></div></div>
+<div class="stage"><div id="loading" class="loading">در حال باز کردن کتاب…</div><canvas id="pageCanvas" hidden></canvas></div>
 <div class="nav"><button id="prev">صفحه قبل</button><span id="counter">۱ / ۱۲۰</span><button id="next">صفحه بعد</button></div><div class="jump"><label for="pageInput">رفتن مستقیم به صفحه:</label><input id="pageInput" type="text" inputmode="numeric" placeholder="شماره صفحه"><button id="goPage" class="primary">برو</button><button id="togglePages">نمایش همه صفحات</button></div><div id="pageGrid" class="pageGrid" hidden></div>
 <div class="status" id="pageStatus">صفحه کتاب آماده می‌شود.</div>
 <div class="status">متن استخراج‌شده از همین صفحه:</div><div id="lessonText" class="transcript">متن درس پس از استخراج در این کادر نمایش داده می‌شود.</div>
@@ -39,7 +39,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const files=[{from:1,to:30,url:'https://raw.githubusercontent.com/mortezair2-jpg/Ketab-tamrin/main/Farsi-1-60-1-30.pdf'},{from:31,to:60,url:'https://raw.githubusercontent.com/mortezair2-jpg/Ketab-tamrin/main/Farsi-1-60-31-60.pdf'},{from:61,to:120,url:'https://raw.githubusercontent.com/mortezair2-jpg/Ketab-tamrin/main/Farsi-61-120.pdf'}];
-let pdfjsLib=null,page=1,scale=1,pdf=null,pdfUrl='',pageText='',recognition=null,spoken='',ocrBusy=false,currentPdfPage=null,lessonTextCache=new Map(),ocrWorker=null,readQueueToken=0,pageRenderTask=null,loadToken=0,renderMode='native';
+let pdfjsLib=null,page=1,scale=1,pdf=null,pdfUrl='',pageText='',recognition=null,spoken='',ocrBusy=false,currentPdfPage=null,lessonTextCache=new Map(),ocrWorker=null,readQueueToken=0,pageRenderTask=null,loadToken=0,renderMode='canvas';
 const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
 function source(n){return files.find(f=>n>=f.from&&n<=f.to)}
 function words(t){return String(t||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[،؛:!?؟.,()[\]{}«»“”ـ]/g,' ').split(/\s+/).filter(Boolean)}
@@ -53,13 +53,13 @@ async function loadPage(){
  $('loading').hidden=false;$('loading').textContent='در حال بارگذاری صفحه '+fa(page);$('pageCanvas').hidden=true;pageText='';spoken='';$('lessonText').textContent='در حال آماده‌سازی متن این صفحه…';$('transcript').textContent='هنوز چیزی ضبط نشده است.';$('result').textContent='بعد از خواندن علی، اشتباه‌ها و واژه‌های جاافتاده اینجا مشخص می‌شوند.';
  try{
  if(!pdfjsLib){pdfjsLib=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/build/pdf.min.mjs');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/build/pdf.worker.min.mjs';}
- const f=source(page);const localPage=page-f.from+1;const frame=$('nativePdfFrame'),canvas=$('pageCanvas');frame.src=f.url+'#page='+localPage+'&zoom=page-fit';frame.hidden=renderMode!=='native';canvas.hidden=renderMode==='native';if(pdfUrl!==f.url){if(pdf)await pdf.destroy();pdf=null;pdfUrl='';const task=pdfjsLib.getDocument({url:f.url,wasmUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/wasm/',iccUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/iccs/',cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/cmaps/',cMapPacked:true,standardFontDataUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/standard_fonts/',useSystemFonts:true,disableFontFace:false,isEvalSupported:false,isImageDecoderSupported:false});pdf=await task.promise;pdfUrl=f.url}
+ const f=source(page);const canvas=$('pageCanvas');canvas.hidden=false;if(pdfUrl!==f.url){if(pdf)await pdf.destroy();pdf=null;pdfUrl='';const task=pdfjsLib.getDocument({url:f.url,wasmUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/wasm/',iccUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/iccs/',cMapUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/cmaps/',cMapPacked:true,standardFontDataUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.5.207/standard_fonts/',useSystemFonts:true,disableFontFace:false,isEvalSupported:false,isImageDecoderSupported:false});pdf=await task.promise;pdfUrl=f.url}
  const p=await pdf.getPage(page-f.from+1);if(renderToken!==loadToken)return;currentPdfPage=p;const base=p.getViewport({scale:1}),availableWidth=Math.max(1,$('pageCanvas').parentElement.clientWidth-16),fitScale=Math.min(availableWidth/base.width,1),v=p.getViewport({scale:fitScale*scale}),c=$('pageCanvas'),ctx=c.getContext('2d');
  const dpr=Math.max(1,window.devicePixelRatio||1);c.width=Math.ceil(v.width*dpr);c.height=Math.ceil(v.height*dpr);c.style.width=v.width+'px';c.style.height=v.height+'px';ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,c.width,c.height);
- pageRenderTask=p.render({canvasContext:ctx,viewport:v,transform:dpr===1?null:[dpr,0,0,dpr,0,0],background:'#ffffff'});await pageRenderTask.promise;pageRenderTask=null;if(renderToken!==loadToken)return;c.hidden=renderMode==='native';$('nativePdfFrame').hidden=renderMode!=='native';$('loading').hidden=true;
+ pageRenderTask=p.render({canvasContext:ctx,viewport:v,transform:dpr===1?null:[dpr,0,0,dpr,0,0],background:'#ffffff'});await pageRenderTask.promise;pageRenderTask=null;if(renderToken!==loadToken)return;c.hidden=false;$('loading').hidden=true;
  const tc=await p.getTextContent();pageText=pdfItemsToText(tc.items);lessonTextCache.delete(page);
  const q=textQuality(pageText);$('lessonText').textContent=q.good?pageText:'متن قابل‌اعتماد از لایه PDF به دست نیامد؛ هنگام خواندن یا گوش‌دادن، OCR فارسی اجرا می‌شود.';$('pageStatus').textContent=q.good?'متن PDF استخراج شد؛ کیفیت آن هنگام استفاده دوباره بررسی می‌شود.':'لایه متنی PDF ناقص یا نامعتبر است؛ متن از تصویر صفحه استخراج خواهد شد.';
- }catch(e){$('loading').hidden=true;$('nativePdfFrame').hidden=false;$('pageCanvas').hidden=true;$('pageStatus').textContent='نمایش مستقیم PDF فعال است؛ دریافت متن کمکی PDF.js ناموفق بود: '+e.message;}
+ }catch(e){$('loading').hidden=true;$('pageCanvas').hidden=true;$('pageStatus').textContent='بارگذاری یا رندر صفحه ناموفق بود: '+e.message;}
 }
 async function getLessonText(){
  if(lessonTextCache.has(page))return lessonTextCache.get(page);
@@ -120,8 +120,8 @@ $('listen').onclick=async()=>{try{await getLessonText();const SR=window.SpeechRe
 $('stopListen').onclick=()=>{if(recognition)recognition.stop()};
 $('prev').onclick=()=>{if(page>1){page--;loadPage()}};
 $('next').onclick=()=>{if(page<120){page++;loadPage()}};
-$('zoomIn').onclick=()=>{scale=Math.min(1.8,scale+.15);if(renderMode==='native')$('nativePdfFrame').src=$('nativePdfFrame').src.replace(/#.*$/,'')+'#page='+(page-source(page).from+1)+'&zoom='+Math.round(scale*100);else loadPage()};
-$('zoomOut').onclick=()=>{scale=Math.max(.7,scale-.15);if(renderMode==='native')$('nativePdfFrame').src=$('nativePdfFrame').src.replace(/#.*$/,'')+'#page='+(page-source(page).from+1)+'&zoom='+Math.round(scale*100);else loadPage()};$('renderMode').onclick=()=>{renderMode=renderMode==='native'?'canvas':'native';$('renderMode').textContent=renderMode==='native'?'نمایش جایگزین':'نمایش اصلی';$('nativePdfFrame').hidden=renderMode!=='native';$('pageCanvas').hidden=renderMode==='native';};
+$('zoomIn').onclick=()=>{scale=Math.min(1.8,scale+.15);loadPage()};
+$('zoomOut').onclick=()=>{scale=Math.max(.7,scale-.15);loadPage()};
 function goToPage(){const raw=$('pageInput').value.replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));const n=Number(raw);if(!Number.isInteger(n)||n<1||n>120){$('pageStatus').textContent='شماره صفحه باید بین ۱ تا ۱۲۰ باشد.';return}page=n;loadPage();$('pageInput').value=''}
 $('goPage').onclick=goToPage;$('pageInput').addEventListener('keydown',e=>{if(e.key==='Enter')goToPage()});$('togglePages').onclick=()=>{const grid=$('pageGrid');grid.hidden=!grid.hidden;$('togglePages').textContent=grid.hidden?'نمایش همه صفحات':'بستن فهرست صفحات'};for(let n=1;n<=120;n++){const b=document.createElement('button');b.type='button';b.textContent=fa(n);b.dataset.page=n;b.onclick=()=>{page=n;loadPage();$('pageGrid').hidden=true;$('togglePages').textContent='نمایش همه صفحات'};$('pageGrid').appendChild(b)}function markActivePage(){document.querySelectorAll('#pageGrid button').forEach(b=>b.classList.toggle('active',Number(b.dataset.page)===page))}const originalLoadPage=loadPage;loadPage=async()=>{await originalLoadPage();markActivePage()};
 loadPage();
