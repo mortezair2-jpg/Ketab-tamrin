@@ -98,7 +98,7 @@ async function getLessonText(){
  ocrCanvas.width=Math.ceil(viewport.width);ocrCanvas.height=Math.ceil(viewport.height);
  await currentPdfPage.render({canvasContext:ctx,viewport}).promise;
  if(!ocrWorker)ocrWorker=await Tesseract.createWorker('fas',1,{logger:m=>{if(m.status==='recognizing text')$('voiceStatus').textContent='در حال تشخیص نوشته‌ها: '+fa(Math.round((m.progress||0)*100))+'٪'}});const candidates=[];for(const mode of ['6','3','11','4']){await ocrWorker.setParameters({tessedit_pageseg_mode:mode,preserve_interword_spaces:'1',user_defined_dpi:'300'});const out=await ocrWorker.recognize(ocrCanvas);const data=out.data||{},structured=structuredOcrText(data),raw=String(data.text||'').replace(/\r/g,'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();for(const [kind,text] of [['structured',structured],['raw',raw]]){const quality=textQuality(text);candidates.push({kind,text,quality,confidence:Number(data.confidence||0),score:quality.words*3+quality.faChars/8+(quality.good?25:0)+Number(data.confidence||0)/10})}}candidates.sort((a,b)=>b.score-a.score);const best=candidates[0]||{text:'',quality:textQuality(''),confidence:0,kind:'none'};
- let ocrText=best.text,oq=best.quality,confidence=best.confidence,ocrMethod='Tesseract';
+ let ocrText=best.text,oq=best.quality,confidence=best.confidence,ocrMethod='Tesseract',ocrNeedsReview=false;
  if(true){ // For raster-only pages, always consult the handwriting-capable vision model; Tesseract confidence can be falsely high on handwriting.
    try{
      $('voiceStatus').textContent='کیفیت OCR چاپی کافی نیست؛ موتور تشخیص دست‌نویس فارسی در حال بررسی تصویر صفحه است…';
@@ -106,13 +106,13 @@ async function getLessonText(){
      const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),75000);
      let htrResponse;
      try{htrResponse=await fetch('https://hamrah-farsi-handwriting-ocr.mezora.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:image,page:page}),signal:controller.signal})}finally{clearTimeout(timeout)}
-     const htrData=await htrResponse.json();
+     const htrData=await htrResponse.json();ocrNeedsReview=!!htrData.needs_review;
      if(!htrResponse.ok)throw Error(htrData.error||'موتور دست‌نویس پاسخ معتبر نداد.');
      const htrText=String(htrData.text||'').trim(),htrQuality=textQuality(htrText);
-     if(htrQuality.good&&htrText.length>=12){ocrText=htrText;oq=htrQuality;ocrMethod='Gemma HTR'}
+     if(htrQuality.good&&htrText.length>=12){ocrText=htrText;oq=htrQuality;ocrMethod=String(htrData.model||'موتور OCR دست‌نویس')}
    }catch(htrError){$('voiceStatus').textContent='تشخیص دست‌نویس در دسترس نبود؛ نتیجه OCR محلی بررسی می‌شود. '+htrError.message}
  }
- if(!oq.good||confidence<15&&ocrMethod==='Tesseract'){
+ if(ocrNeedsReview&&ocrMethod!=='Tesseract'){ $('lessonText').textContent=ocrText; $('pageStatus').textContent='متن اولیه استخراج شد، اما بعضی سطرها بین دو موتور اختلاف دارند یا تشخیص کافی نیست؛ این صفحه پیش از ارزیابی به بازبینی نیاز دارد.'; throw Error('خروجی OCR این صفحه قطعی نیست و باید پیش از روخوانی بررسی شود.');}\n if(!oq.good||confidence<15&&ocrMethod==='Tesseract'){
    if(quality.good){lessonTextCache.set(page,native);$('lessonText').textContent=native;$('pageStatus').textContent='OCR اطمینان کافی نداشت؛ از متن قابل‌قبول PDF استفاده شد.';return native}
    $('lessonText').textContent='متن این صفحه با دقت کافی استخراج نشد.';$('pageStatus').textContent='هر دو مسیر تشخیص متن اطمینان کافی نداشتند؛ برای جلوگیری از روخوانی و ارزیابی اشتباه، این صفحه متوقف شد.';throw Error('متن این صفحه با اطمینان کافی استخراج نشد؛ روخوانی آن ارزیابی نمی‌شود.');
  }
