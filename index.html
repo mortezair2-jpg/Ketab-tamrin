@@ -112,7 +112,7 @@ async function getLessonText(){
      if(htrQuality.good&&htrText.length>=12){ocrText=htrText;oq=htrQuality;ocrMethod=String(htrData.model||'موتور OCR دست‌نویس')}
    }catch(htrError){$('voiceStatus').textContent='تشخیص دست‌نویس در دسترس نبود؛ نتیجه OCR محلی بررسی می‌شود. '+htrError.message}
  }
- if(ocrNeedsReview&&ocrMethod!=='Tesseract'){ $('lessonText').textContent=ocrText; $('pageStatus').textContent='متن اولیه استخراج شد، اما بعضی سطرها بین دو موتور اختلاف دارند یا تشخیص کافی نیست؛ این صفحه پیش از ارزیابی به بازبینی نیاز دارد.'; throw Error('خروجی OCR این صفحه قطعی نیست و باید پیش از روخوانی بررسی شود.');}\n if(!oq.good||confidence<15&&ocrMethod==='Tesseract'){
+ if(ocrNeedsReview){ $('lessonText').textContent=ocrText; $('pageStatus').textContent='متن اولیه استخراج شد، اما بعضی سطرها بین دو موتور اختلاف دارند یا تشخیص کافی نیست؛ این صفحه پیش از ارزیابی به بازبینی نیاز دارد.'; throw Error('خروجی OCR این صفحه قطعی نیست و باید پیش از روخوانی بررسی شود.');}\n if(!oq.good||confidence<15&&ocrMethod==='Tesseract'){
    if(quality.good){lessonTextCache.set(page,native);$('lessonText').textContent=native;$('pageStatus').textContent='OCR اطمینان کافی نداشت؛ از متن قابل‌قبول PDF استفاده شد.';return native}
    $('lessonText').textContent='متن این صفحه با دقت کافی استخراج نشد.';$('pageStatus').textContent='هر دو مسیر تشخیص متن اطمینان کافی نداشتند؛ برای جلوگیری از روخوانی و ارزیابی اشتباه، این صفحه متوقف شد.';throw Error('متن این صفحه با اطمینان کافی استخراج نشد؛ روخوانی آن ارزیابی نمی‌شود.');
  }
