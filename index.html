@@ -39,7 +39,7 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const files=[{from:1,to:30,url:'./Farsi-1-60-1-30.pdf'},{from:31,to:60,url:'./Farsi-1-60-31-60.pdf'},{from:61,to:120,url:'./Farsi-61-120.pdf'}];
+const files=[{from:1,to:30,url:'https://raw.githubusercontent.com/mortezair2-jpg/Ketab-tamrin/main/Farsi-1-60-1-30.pdf'},{from:31,to:60,url:'https://raw.githubusercontent.com/mortezair2-jpg/Ketab-tamrin/main/Farsi-1-60-31-60.pdf'},{from:61,to:120,url:'https://raw.githubusercontent.com/mortezair2-jpg/Ketab-tamrin/main/Farsi-61-120.pdf'}];
 let page=1,scale=1,pdf=null,pdfUrl='',pageText='',recognition=null,spoken='',ocrBusy=false,currentPdfPage=null,lessonTextCache=new Map();
 const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]);
 function source(n){return files.find(f=>n>=f.from&&n<=f.to)}
