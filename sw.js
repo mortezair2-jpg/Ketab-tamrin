@@ -11,7 +11,7 @@ self.addEventListener('fetch',event=>{
     if(cached)return cached;
     try{
       const response=await fetch(request);
-      if(response.ok && (request.destination!=='document'||url.pathname.endsWith('.pdf'))){
+      if(response.status===200 && !request.headers.has('range') && (request.destination!=='document'||url.pathname.endsWith('.pdf'))){
         const cache=await caches.open(CACHE);
         await cache.put(request,response.clone());
       }
