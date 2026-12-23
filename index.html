@@ -99,15 +99,15 @@ async function getStoredPageText(n){
 async function getLessonText(){
  if(lessonTextCache.has(page))return lessonTextCache.get(page);
  const native=pageText.trim(),quality=textQuality(native);
- if(quality.good){lessonTextCache.set(page,native);$('lessonText').textContent=native;return native}
  try{
   const stored=await getStoredPageText(page);
   if(stored){
    pageText=stored;lessonTextCache.set(page,stored);$('lessonText').textContent=stored;
-   $('pageStatus').textContent='متن معتبر از فایل محتوای کتاب بارگذاری شد؛ صفحات علامت‌گذاری‌شده برای بازبینی به OCR ارجاع داده می‌شوند.';
+   $('pageStatus').textContent='متن از فایل محتوای کتاب بارگذاری شد؛ صفحات نیازمند بازبینی از مسیر OCR بررسی می‌شوند.';
    return stored;
   }
- }catch(storedError){console.warn('Stored book content unavailable; continuing with OCR.',storedError)}
+ }catch(storedError){console.warn('Stored book content unavailable; continuing with PDF text.',storedError)}
+ if(quality.good){lessonTextCache.set(page,native);$('lessonText').textContent=native;return native}
  if(ocrBusy)throw Error('استخراج متن همین صفحه در حال انجام است؛ چند لحظه صبر کن.');
  if(!currentPdfPage)throw Error('صفحه کتاب هنوز آماده نشده است.');
  ocrBusy=true;$('voiceStatus').textContent='متن PDF کامل نبود؛ در حال استخراج دقیق‌تر نوشته‌ها از تصویر صفحه…';
