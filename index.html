@@ -85,9 +85,29 @@ async function loadPage(){
  const q=textQuality(pageText);$('lessonText').textContent=q.good?pageText:'متن قابل‌اعتماد از لایه PDF به دست نیامد؛ هنگام خواندن یا گوش‌دادن، OCR فارسی اجرا می‌شود.';$('pageStatus').textContent=q.good?'متن PDF استخراج شد؛ کیفیت آن هنگام استفاده دوباره بررسی می‌شود.':'لایه متنی PDF ناقص یا نامعتبر است؛ متن از تصویر صفحه استخراج خواهد شد.';if(!q.good){$('lessonText').textContent='لایه متنی معتبر نیست؛ استخراج متن از تصویر صفحه آغاز شد…';$('voiceStatus').textContent='در حال آماده‌سازی OCR فارسی صفحه…';getLessonText().then(()=>{if(renderToken===loadToken)$('voiceStatus').textContent='استخراج متن این صفحه کامل شد.'}).catch(e=>{if(renderToken===loadToken)$('voiceStatus').textContent=e.message;});}
  }catch(e){$('loading').hidden=true;$('pageCanvas').hidden=true;$('pageStatus').textContent='بارگذاری یا رندر صفحه ناموفق بود: '+e.message;}
 }
+let bookContentPromise=null;
+async function getStoredPageText(n){
+ if(!bookContentPromise){
+  bookContentPromise=fetch('https://raw.githubusercontent.com/mortezair2-jpg/Ketab-tamrin/ocr-engine-integration/content/fa-ir-grade1-reading.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('فایل محتوای کتاب بارگذاری نشد.');return r.json()});
+ }
+ const data=await bookContentPromise;
+ const record=(data.pages||[]).find(p=>Number(p.book_page)===Number(n));
+ if(!record||record.content_quality==='needs_visual_review')return '';
+ const candidate=String(record.extracted_text||'').trim();
+ if(record.content_quality==='visually_verified_title_only')return candidate;
+ return textQuality(candidate).good?candidate:'';
+}
 async function getLessonText(){
  if(lessonTextCache.has(page))return lessonTextCache.get(page);
  const native=pageText.trim(),quality=textQuality(native);
+ try{
+  const stored=await getStoredPageText(page);
+  if(stored){
+   pageText=stored;lessonTextCache.set(page,stored);$('lessonText').textContent=stored;
+   $('pageStatus').textContent='متن از فایل محتوای کتاب بارگذاری شد؛ صفحات نیازمند بازبینی از مسیر OCR بررسی می‌شوند.';
+   return stored;
+  }
+ }catch(storedError){console.warn('Stored book content unavailable; continuing with PDF text.',storedError)}
  if(quality.good){lessonTextCache.set(page,native);$('lessonText').textContent=native;return native}
  if(ocrBusy)throw Error('استخراج متن همین صفحه در حال انجام است؛ چند لحظه صبر کن.');
  if(!currentPdfPage)throw Error('صفحه کتاب هنوز آماده نشده است.');
@@ -98,7 +118,7 @@ async function getLessonText(){
  ocrCanvas.width=Math.ceil(viewport.width);ocrCanvas.height=Math.ceil(viewport.height);
  await currentPdfPage.render({canvasContext:ctx,viewport}).promise;
  if(!ocrWorker)ocrWorker=await Tesseract.createWorker('fas',1,{logger:m=>{if(m.status==='recognizing text')$('voiceStatus').textContent='در حال تشخیص نوشته‌ها: '+fa(Math.round((m.progress||0)*100))+'٪'}});const candidates=[];for(const mode of ['6','3','11','4']){await ocrWorker.setParameters({tessedit_pageseg_mode:mode,preserve_interword_spaces:'1',user_defined_dpi:'300'});const out=await ocrWorker.recognize(ocrCanvas);const data=out.data||{},structured=structuredOcrText(data),raw=String(data.text||'').replace(/\r/g,'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();for(const [kind,text] of [['structured',structured],['raw',raw]]){const quality=textQuality(text);candidates.push({kind,text,quality,confidence:Number(data.confidence||0),score:quality.words*3+quality.faChars/8+(quality.good?25:0)+Number(data.confidence||0)/10})}}candidates.sort((a,b)=>b.score-a.score);const best=candidates[0]||{text:'',quality:textQuality(''),confidence:0,kind:'none'};
- let ocrText=best.text,oq=best.quality,confidence=best.confidence,ocrMethod='Tesseract';
+ let ocrText=best.text,oq=best.quality,confidence=best.confidence,ocrMethod='Tesseract',ocrNeedsReview=false;
  if(true){ // For raster-only pages, always consult the handwriting-capable vision model; Tesseract confidence can be falsely high on handwriting.
    try{
      $('voiceStatus').textContent='کیفیت OCR چاپی کافی نیست؛ موتور تشخیص دست‌نویس فارسی در حال بررسی تصویر صفحه است…';
@@ -106,12 +126,13 @@ async function getLessonText(){
      const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),75000);
      let htrResponse;
      try{htrResponse=await fetch('https://hamrah-farsi-handwriting-ocr.mezora.workers.dev/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:image,page:page}),signal:controller.signal})}finally{clearTimeout(timeout)}
-     const htrData=await htrResponse.json();
+     const htrData=await htrResponse.json();ocrNeedsReview=!!htrData.needs_review;
      if(!htrResponse.ok)throw Error(htrData.error||'موتور دست‌نویس پاسخ معتبر نداد.');
      const htrText=String(htrData.text||'').trim(),htrQuality=textQuality(htrText);
-     if(htrQuality.good&&htrText.length>=12){ocrText=htrText;oq=htrQuality;ocrMethod='Gemma HTR'}
+     if(htrQuality.good&&htrText.length>=12){ocrText=htrText;oq=htrQuality;ocrMethod=String(htrData.model||'موتور OCR دست‌نویس')}
    }catch(htrError){$('voiceStatus').textContent='تشخیص دست‌نویس در دسترس نبود؛ نتیجه OCR محلی بررسی می‌شود. '+htrError.message}
  }
+ if(ocrNeedsReview){ $('lessonText').textContent=ocrText; $('pageStatus').textContent='متن اولیه استخراج شد، اما بعضی سطرها بین دو موتور اختلاف دارند یا تشخیص کافی نیست؛ این صفحه پیش از ارزیابی به بازبینی نیاز دارد.'; throw Error('خروجی OCR این صفحه قطعی نیست و باید پیش از روخوانی بررسی شود.');}
  if(!oq.good||confidence<15&&ocrMethod==='Tesseract'){
    if(quality.good){lessonTextCache.set(page,native);$('lessonText').textContent=native;$('pageStatus').textContent='OCR اطمینان کافی نداشت؛ از متن قابل‌قبول PDF استفاده شد.';return native}
    $('lessonText').textContent='متن این صفحه با دقت کافی استخراج نشد.';$('pageStatus').textContent='هر دو مسیر تشخیص متن اطمینان کافی نداشتند؛ برای جلوگیری از روخوانی و ارزیابی اشتباه، این صفحه متوقف شد.';throw Error('متن این صفحه با اطمینان کافی استخراج نشد؛ روخوانی آن ارزیابی نمی‌شود.');
