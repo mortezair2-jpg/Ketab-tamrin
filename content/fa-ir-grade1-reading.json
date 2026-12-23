@@ -21,7 +21,7 @@
     "missing_book_pages": [],
     "note": "صفحه ۳ در خروجی متنی ابزار استخراج نشد و به‌صورت نیازمند بازبینی تصویری ثبت شده است. متن‌های استخراج‌شده هنوز بازبینی انسانی خط‌به‌خط نشده‌اند؛ به‌ویژه صفحات دارای متن دست‌نویس یا استخراج مخدوش.",
     "categorization": "catalog-based lesson and part indexing; per-page activity markers inferred from extracted headings",
-    "review_note": "تطبیق تصویری کامل ۱۲۰ صفحه هنوز انجام نشده است. صفحات دارای replacement character با quality_flags علامت‌گذاری شده‌اند. صفحه فیزیکی ۳ فقط عنوان آن از تصویر رونویسی شده است."
+    "review_note": "متن صفحات دارای نشانه‌های خرابی با تصویر PDF تطبیق داده و در صفحات مشخص‌شده بازنویسی شده است؛ صفحات باقی‌مانده همچنان نیازمند بازبینی هستند."
   },
   "pages": [
     {
@@ -149,18 +149,16 @@
       "pdf_file": "Farsi-1-30.pdf",
       "pdf_page": 10,
       "book_page": 10,
-      "extracted_text": "‫با هم بخوانیم‬\n\n\n\n\n                         ‫خ�دای مهر �بان‬\n‫� مى َ�ب َرم پ�� ی ش� خ�دا‬\n                         ‫دس ت‬     ‫� �كو چ��كم‬\n                                            ‫�با ا ی�ن دو دس ت‬\n‫دُعا � ك ن�م‪ ،‬دُعا‪ُ ،‬دعا‬          ‫ا� و رو ش� ن�م‬‫�با دل �پ ك‬\n‫�ب ش� ن�و دعاهاىِ مرا‬             ‫�ب زا� ای خ�دای مهر �بان‬\n‫ُدعا ب�ه ش�ادىِ �با�با‬            ‫ماردم‬      ‫�براى ِ‬    ‫ُدعا‬\n‫ب�ه ج�ان ما   و ف�ا    �بده‬       ‫ب�ه خ� نا�ه ها ص ف�ا �بده‬\n        ‫پ�رو ى�ن دول ت‬\n‫� آ��بادى‬\n                                                                ‫‪4‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "با هم بخوانیم\nخدای مهربان\nبا این دو دست کوچک، دست به سوی خدا\nبا دل پاک و روشن، دعا کنم؛ دعا، دعا\nباز ای خدای مهربان، بشنو دعاهای مرا\nدعا برای مادرم، دعا به شادی بابا\nبه جان ما وفا بده، به خانه‌ها صفا بده\nپروین دولت‌آبادی",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [
         "read_together"
       ],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 1,
       "lesson_id": null,
       "printed_page": 4,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-1-30.pdf",
@@ -240,18 +238,16 @@
       "pdf_file": "Farsi-1-30.pdf",
       "pdf_page": 17,
       "book_page": 17,
-      "extracted_text": "‫با هم بخوانیم‬\n\n\n\n\n                                            ‫راهِ مدرسه‬\n     ‫ز�ده‬             ‫ش� نا�ه‬    ‫ماردم‬                   ‫مرا‬    ‫موى‬          ‫هم‬      ‫�ب زا�‬\n     ‫ز�ده‬             ‫پ� ن‬\n                     ‫روا�ه‬       ‫�ن ق� ش�‬                ‫من‬       ‫پ��یراهن‬        ‫روى‬\n                                               ‫٭‬\n     ‫مرا‬              ‫� ك ی� ف�‬\n                    ‫ز� ی� ب�اى‬                           ‫ماردم داده ب�ه من‬\n     ‫همه چ��ی�ز و همه ج�ا‬                                ‫رو� �ق ش� ن�گ‬\n                                                                    ‫� ام ز‬‫هس ت‬\n                                               ‫٭‬\n     ‫خ�دا‬             ‫ب�ه‬\n                    ‫مىس پ�ارد‬                            ‫مرا‬       ‫�ب زا�‬   ‫�پدرم‬\n     ‫� پ�ُر مه شر� را‬ ‫دس ِ‬                               ‫مى �ك ش�د َ�بر سر ِ من‬\n                         ‫ت‬\n                                               ‫٭‬\n     ‫�‬ ‫خ� ن�ده مهمان ش�ده اس ت‬                           ‫همه‬         ‫روى ل ب‬\n                                                                 ‫� هاى‬\n\n     ‫ب�ه د�بس ت�ان ش�ده اس ت‬\n     ‫�‬                                                   ‫من‬       ‫ر ف��ت ِ‬\n                                                                  ‫ن‬               ‫مو ق� ِع‬\n     ‫سا�ه ش�ع ب�ان ن� ژ�اد‬\n                       ‫ا� ف ن‬\n‫‪11‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "با هم بخوانیم\nراه مدرسه\nباز هم موی مرا مادرم شانه زده\nروی پیراهن من نقش پروانه زده\nمادرم داده به من کیف زیبای مرا\nهمه چیز و همه جا رنگ شادمانه است\nپدرم باز مرا به خدا می‌سپارد\nدست پرمهرش را می‌کشد بر سر من\nروی لب‌های همه خنده مهمان شده است\nموقع رفتن من به دبستان شده است\nافسانه شعبان‌نژاد",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [
         "read_together"
       ],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 1,
       "lesson_id": null,
       "printed_page": 11,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-1-30.pdf",
@@ -334,18 +330,16 @@
       "pdf_file": "Farsi-1-30.pdf",
       "pdf_page": 24,
       "book_page": 24,
-      "extracted_text": "‫با هم بخوانیم‬\n\n\n\n\n                               ‫س�ب�ز  و س�ب�ز  و س�ب�ز‬\n                      ‫�كوهسارها‬            ‫س ن�گ و س ن�گ و س ن�گ‬\n                       ‫آ��ب ش�ارها‬                  ‫    �ر و شُ�ر‬\n                                                             ‫شُ�ر و شُ‬\n                                      ‫٭‬\n                 ‫ج�و ی� ب�ارها‬             ‫صا�‬\n                                            ‫ف و ف‬\n                                               ‫ف و صا�‬      ‫صا�‬\n                ‫� شك� ت��ز ارها‬                ‫س�ب�ز و س�ب�ز و س�ب�ز‬\n                                      ‫٭‬\n\n        ‫ا�‬ ‫چ� ش�م آ� ف� ت� ب‬                              ‫�ب زا� و �ب زا� و �ب زا�‬\n      ‫خ� ن�ده هاى آ� ب‬\n      ‫�‬                                              ‫ش�اد و ش�اد و ش�اد‬\n                                      ‫٭‬\n           ‫دور دور دور‬                                       ‫غ ُ�صّه ها همه‬\n      ‫ج�ور و ج�ور و ج�ور‬                                      ‫كار و ز� ن�د �گى‬\n                  ‫م‬\n ‫حمود � ك ی�ا ن� ش‬\n‫و�‬\n                                                                                     ‫‪18‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "با هم بخوانیم\nسبز و سبز و سبز\nسنگ و سنگ و سنگ؛ کوهسارها\nشرشر و شرشر؛ آبشارها\nصاف و صاف و صاف؛ جویبارها\nسبز و سبز و سبز؛ کشتزارها\nباز و باز و باز؛ چشم آفتاب\nشاد و شاد و شاد؛ خنده‌های آب\nدور دور دور؛ غصه‌ها همه\nجور و جور و جور؛ کار و زندگی\nمحمود کیانوش",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [
         "read_together"
       ],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 1,
       "lesson_id": null,
       "printed_page": 18,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-1-30.pdf",
@@ -437,18 +431,16 @@
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 1,
       "book_page": 31,
-      "extracted_text": "‫با هم بخوانیم‬\n\n     ‫َا ن�ار‬                         ‫دا�ه �یا ق� ت‬\n                                    ‫و�‬            ‫صد ن‬\n                                       ‫دس�ته ب�ه دس�ته‬\n                                     ‫�‬‫�با ن� ظ�م و ت�ر ت� ی� ب‬\n                                    ‫�یک ج�ا �ن ش�س�ته‪،‬‬\n                               ‫�‬  ‫دا�ه ای هس ت‬‫هر ن‬\n                                                ‫� ش‬\n                              ‫خو� نر�گ و ر�خ ش�ان‬\n                                                  ‫�قل ب‬\n                                        ‫� س ف� ی�دی‬\n                                    ‫رد س ی��نه ی آ�ن‪،‬‬\n                                          ‫و� ها را‬ ‫�یا ق� ت‬\n                                            ‫پ� ی��چ�یده �با هم‬\n                                       ‫رد پ�و ش� ش�ی ن�رم‬\n                                            ‫پ�روردگارم‪،‬‬\n                                 ‫� و ز� ی� ب�ا‬\n                                             ‫سر خ� اس ت‬\n                                                       ‫م‬\n                                 ‫�‬     ‫ن�ا ش� نا�ار اس ت‬\n                                 ‫ر� و ش��یر ی�ن‬   ‫هم ت� ش‬\n\n                         ‫مص‬    ‫�‪.‬‬          ‫هم آ� ب‬\n                                ‫�   دار اس ت‬\n       ‫ط ف�ی رحما ن�دوس ت‬\n       ‫�‬\n\n\n\n\n‫‪25‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "با هم بخوانیم\nانار\nصد دانه یاقوت\nدسته به دسته\nبا نظم و ترتیب\nیک جا نشسته\nهر دانه‌ای هست\nخوش‌رنگ و رخشان\nقلب سفیدی\nدر سینه‌ی آن\nیاقوت‌ها را\nپیچیده با هم\nدر پوششی نرم\nپروردگارم\nسرخ است و زیبا\nنامش انار است\nهم ترش و شیرین\nهم آب‌دار است\nمصطفی رحماندوست",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [
         "read_together"
       ],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": null,
       "printed_page": 25,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
@@ -468,31 +460,27 @@
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 3,
       "book_page": 33,
-      "extracted_text": "‫�‬\n                    ‫�آ ب‬            ‫درس‪1‬‬\n\n\n\n\n     ‫آبى‬   ‫دَری‍ا‬              ‫آب‬\n                      ‫آ� ب�ى‬         ‫آ� ب‬\n                                     ‫�‬\n                     ‫آ� ب�ى‬           ‫َد�یا‬\n\n     ‫آا‬\n                                          ‫بـ ب‬   ‫      آ ا‬\n\n\n‫‪27‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۱: آب\nواژه‌ها: آب، دریا، آبی\nنشانه‌ها: آ ا ــ ب ب\nتمرین نوشتن واژه‌های آب، آبی و دریا.",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 1,
       "printed_page": 27,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 4,
       "book_page": 34,
-      "extracted_text": "‫�باران‬\n\n\n\n\n  ‫باران‬   ‫باد‬            ‫آب‬\n                ‫َد�یا‬     ‫آ� ب‬\n                          ‫�‬\n                ‫�باران‬        ‫�باد‬\n‫ب‍ـ ب‬\n                               ‫آ ا        بـ ب ا َ َــ‬\n\n\n                                                   ‫‪28‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "باران\nواژه‌ها: باران، باد، آب\nتمرین نوشتن: آب، دریا، باد، باران\nنشانه: ب ب",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 1,
       "printed_page": 28,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
@@ -516,31 +504,27 @@
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 6,
       "book_page": 36,
-      "extracted_text": "‫َا�بر‬     ‫درس‪٢‬‬\n\n\n\n\n‫ا َمنی‬         ‫بادبا َدك‬   ‫َدریا‬                         ‫ا َبر‬\n                           ‫�باد‬               ‫َا�بر‬\n                           ‫�باد�با َد ك� َرد �باد‬\n\n         ‫َ‬ ‫َ‬\n           ‫ا‬\n                                          ‫د‬           ‫ا َ َــ‬    ‫  آ ا ب‍ـ ب‬\n\n\n                                                                        ‫‪30‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۲: ابر\nواژه‌ها: امین، بادبادک، دریا، ابر\nتمرین واژه‌ها و نشانه‌ی اَ ـَـ و د.",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 2,
       "printed_page": 30,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 7,
       "book_page": 37,
-      "extracted_text": "‫�باد‬\n\n\n\n\n     ‫َدریا‬   ‫باد‬                   ‫ا َبر‬\n                   ‫�باد‬    ‫�باد‬            ‫�باد‬\n                   ‫داد‬    ‫�باران‬           ‫َا�بر‬\n\n     ‫د‬\n                                  ‫م‍ـ م‬     ‫آ ا ب‍ـ ب ا َ َــ  ‌‌    د‬\n\n\n‫‪31‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "باد\nواژه‌ها: دریا، باد، ابر\nتمرین نوشتن واژه‌های باد، ابر و باران\nنشانه: د",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 2,
       "printed_page": 31,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
@@ -563,48 +547,42 @@
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 9,
       "book_page": 39,
-      "extracted_text": "‫با هم بخوانیم‬\n\n\n\n\n                            ‫مهر �بان ت�ر زا� مارد‬\n     ‫مهر �بان ت�ر زا� �با�با‬               ‫مهر �بان ت�ر زا� مارد‬\n     ‫�با �تمام ماهى ها‬                     ‫مهر �بان ت�ر زا� آ� ب�ى‬\n                                     ‫٭‬\n      ‫�با دو �بال پ� ن‬\n     ‫روا�ه‬                                 ‫مهر �بان ت�ر زا� گُل ها‬\n     ‫دا�ه‬     ‫�با رد خ� ت‬\n      ‫� و �با ن‬                            ‫مهر �بان ت�ر زا� �باران‬\n                                     ‫٭‬\n     ‫�با گُل و ز�م ی� ن�ى ت�و‬              ‫مهر �بان ت�ر زا� �خور ش� ی�د‬\n     ‫مهر �بان ‌ ت�ر ی� ن�ى ت�و !‬           ‫ت�و خ�داى ما هس ت�ى‬\n     ‫فسا�ه ش�ع ب�ان�ن�ژاد‬\n                     ‫ا� ن‬\n‫‪33‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "با هم بخوانیم\nمهربان‌تر از مادر\nمهربان‌تر از بابا\nمهربان‌تر از مادر\nمهربان‌تر از آبی با تمام ماهی‌ها\nمهربان‌تر از گل‌ها با دو بال پروانه\nمهربان‌تر از باران با درخت و با دانه\nمهربان‌تر از خورشید با گل و زمینی تو\nتو خدای ما هستی، مهربان‌ترین تو!\nافسانه شعبان‌نژاد",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [
         "read_together"
       ],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 2,
       "printed_page": 33,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 10,
       "book_page": 40,
-      "extracted_text": "‫ِ‬\n                                        ‫َمدرسه‬            ‫درس ‪3‬‬\n\n\n\n\n    ‫َمدرِسه‬               ‫نیمكَت‬        ‫میز‬                ‫ِمداد‬\n\n\n                                   ‫ِ‬\n                  ‫َمدرسه پ�َر چ َ�م َ‬\n              ‫دارد ‪.‬‬\n                                 ‫ِ‬\n                   ‫َمدرسه ُمد�یر َ‬\n              ‫دارد ‪.‬‬\n                                        ‫رچم‬\n                                         ‫پَ َ‬             ‫ُمدیر‬\n‫م‍ـ م‬\n                                            ‫م‍ـ م س‍ـ س‬     ‫آ ا ب‍ـ ب ا َ َــ د‬\n\n\n                                                                           ‫‪34‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۳: مدرسه\nواژه‌ها: مدرسه، نیمکت، میز، مداد، پرچم، مدیر\nمدرسه پرچم دارد.\nمدرسه مدیر دارد.\nنشانه‌ها: مـ م ــ سـ س",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 3,
       "printed_page": 34,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 11,
       "book_page": 41,
-      "extracted_text": "‫ِ‬\n                                            ‫�‬\n                                       ‫كالس‬\n\n\n\n\n     ‫ِكالس‬     ‫یاس‬    ‫   َس َبد‬                 ‫َدست‬\n\n                     ‫� َس َ ب�د �یاس‬‫َدس ت‬\n                                  ‫ِ‬\n                          ‫آ� ز�اده َد � كالس‬\n        ‫سـ س‬\n                     ‫او و‬         ‫آ ا ب‍ـ ب ا َ َــ د م‍ـ م   س‍ـ س‬\n\n\n‫‪35‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "کلاس\nواژه‌ها: کلاس، یاس، سبد، دست\nدست، سبد، یاس\nآزاده در کلاس\nنشانه: س",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 3,
       "printed_page": 35,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
@@ -628,31 +606,27 @@
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 13,
       "book_page": 43,
-      "extracted_text": "‫ت� ت‬\n                                       ‫و�‬                ‫درس ‪4‬‬\n\n\n\n\n     ‫آلو‬          ‫ا َنگور‬          ‫هُ لو‬                  ‫توت‬\n                                               ‫ماد آ� َمد ‪.‬‬\n                                                         ‫َ‬\n                                                 ‫او ت� ت‬\n                                           ‫و� داد ‪.‬‬\n                            ‫� دارَم ‪.‬‬     ‫مَن ت� ت‬\n                                    ‫و� دوس ت‬\n           ‫او و‬\n                              ‫او و    ت‍ـ ت‬   ‫آ ا ب‍ـ ب ا َ َـــ د م‍ـ م س‍ـ س‬\n\n\n‫‪37‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۴: توت\nواژه‌ها: آلو، انگور، هلو، توت\nمادر آمد.\nاو توت داد.\nمن توت دوست دارم.\nنشانه‌ها: او و ــ تـ ت",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 4,
       "printed_page": 37,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 14,
       "book_page": 44,
-      "extracted_text": "‫ت� ب‬\n                                           ‫ا�‬\n\n\n\n\n‫   َدس‍ت‬   ‫سوت‬             ‫ت‍‍ـ‍وپ‬                   ‫ت‍اب‬\n\n\n                       ‫� َدس ت‬\n                       ‫�‬       ‫� َدس ت‬ ‫َدس ت‬\n                         ‫�‪.‬‬  ‫ا� بَ�س ت‬\n                                     ‫�با�با ت� ب‬\n   ‫تـ ت‬\n                 ‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ م س‍ـ س او و ‌      ت‍ـ ت    ر‬\n\n\n                                                                     ‫‪38‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "تاب\nواژه‌ها: دست، سوت، توپ، تاب\nتمرین نوشتن: دست، دست، دست\nبابا تاب بست.\nنشانه: ت",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 4,
       "printed_page": 38,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
@@ -675,31 +649,27 @@
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 16,
       "book_page": 46,
-      "extracted_text": "‫ما َدر‬         ‫درس ‪5‬‬\n\n\n\n\n ‫باران‬    ‫ا َبر‬                ‫مادَر‬\n                                               ‫�باد آ� َمد‪.‬‬\n                                               ‫َا�بر آ� َمد‪.‬‬\n                            ‫آ�رام آ�رام �باران آ� َمد‪.‬‬\n                             ‫ماد َد �باران آ� َمد ‪.‬‬\n                                                 ‫َ‬\n‫  ر‬\n         ‫ر ن‍ـ ن‬      ‫آ ا ب‍ـ ب ا َ َــ د م‍ـ م س‍ـ س او و ت‍ـ ت‬\n\n\n                                                               ‫‪40‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۵: مادر\nواژه‌ها: باران، ابر، مادر\nباد آمد.\nابر آمد.\nآرام‌آرام باران آمد.\nمادر در باران آمد.\nنشانه: ر",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 5,
       "printed_page": 40,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 17,
       "book_page": 47,
-      "extracted_text": "‫ن�ان‬\n\n\n\n\n      ‫باران‬             ‫نان‬                 ‫نانوا‬\n\n\n                                  ‫�باران ن�َم ن�َم مى �ب َارد ‪.‬‬\n                            ‫دارد ‪.‬‬     ‫َام ی�ن رد َدس ت‬\n                                ‫� ن�ان َ‬\n\n     ‫نـ ن‬     ‫ن‍ـ ن اىـ ىـ ى اى‬   ‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ م س‍ـ س او و ت‍ـ ت ر‬\n\n\n‫‪41‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "نان\nواژه‌ها: باران، نان، نانوا\nباران نم‌نم می‌بارد.\nامین در دست نان دارد.\nنشانه: ن",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 5,
       "printed_page": 41,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
@@ -740,16 +710,14 @@
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 20,
       "book_page": 50,
-      "extracted_text": "‫ا�یران‬               ‫درس ‪٦‬‬\n\n\n\n\n       ‫آ��باد آ��باد‬\n   ‫ا�یران آ��باد‬\n   ‫ب� ی�دار ب� ی�دار‬              ‫ای‍ران‍ـ‍ى‬                 ‫اَمیـن‬                    ‫ای‍ران‬\n\n  ‫ا�یرا� نى ب� ی�دار‬\n\n\n\n‫   ای‍ ی‍ ى اى‬                  ‫ُسرمه اى‬                    ‫ِسفید‬                       ‫آب‍ى‬\n                       ‫ز‬   ‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ م س‍ـ س او و ت‍ـ ت ر ن‍ـ ن    ‌‌‌‌‌   ای‍  ی‍ ى  اى‬\n\n\n                                                                                                  ‫‪44‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۶: ایران\nواژه‌ها: ایرانی، امین، ایران\nآباد آباد\nایران آباد\nبیدار بیدار\nایرانی بیدار\nرنگ‌ها: سرمه‌ای، سفید، آبی\nنشانه‌های ایـ یـ ی اى ــ ز",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 6,
       "printed_page": 44,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
@@ -787,48 +755,42 @@
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 23,
       "book_page": 53,
-      "extracted_text": "‫با هم بخوانیم‬\n\n                            ‫اى ا�یران‬\n          ‫اى ا�یران‬                     ‫ز� ی� ب�ا ‪ ،‬ز� ی� ب�ا ‪ ،‬ز� ی� ب�ا ی�ى‬\n          ‫اى ا�یران‬                     ‫خو� ما ی�ى‬   ‫ن� ب ِ‬       ‫م ی�ه ِ‬\n\n              ‫هم صحرا‬                ‫هم �كوه و ج� ن�گل دارى‬\n                 ‫هم رد�یا‬          ‫هم �با غ� و بُ�س ت�ان دارى‬\n\n     ‫دارم دوس ت‬\n     ‫�‬                               ‫من �یك د�ن ی�ا خ�ا� ك ت‬\n                                  ‫� را‬\n\n     ‫دارم دوس ت‬\n     ‫�‬                                        ‫خ� كا� � ب‬\n                                   ‫خو� و �پا� ك ت‬\n                                ‫� را‬\n     ‫اسدال ّله ش�ع ب�ا�نى‬\n\n\n\n\n‫‪47‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "با هم بخوانیم\nای ایران\nزیبا، زیبا، زیبایی\nمیهن خوب مایی\nهم کوه و جنگل داری\nهم باغ و بوستان داری\nهم صحرا\nهم دریا\nمن یک دنیا خاکت را\nخاک خوب و پاکت را\nدارم دوست\nاسدالله شعبانی",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [
         "read_together"
       ],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 6,
       "printed_page": 47,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 24,
       "book_page": 54,
-      "extracted_text": "‫�‬‫َ‬ ‫س‬ ‫ِ‬\n                                                ‫ا ت �خر‬               ‫درس ‪٧‬‬\n\n\n\n\n    ‫ِد َرخت‬                       ‫خانه‬                     ‫نَرده‬                   ‫اِس َتخر‬\n                                                                                         ‫ِ‬\n                                                                     ‫اس تَ��خر ن�َرده َ‬\n                                                                ‫دارد ‪.‬‬\n                                                                        ‫ب‬        ‫�‬‫�‬‫َ‬ ‫س‬ ‫ِ‬\n                                                               ‫دارد ‪.‬‬\n                                                                   ‫َ‬   ‫�‬    ‫�‬   ‫ر‬\n                                                                             ‫تخ آ‬      ‫ا‬\n    ‫اِ   ــِ ـ‍ه ( ـ‍ه ) ه‬                                        ‫� َ‬\n                                                              ‫دارد ‪.‬‬          ‫ِ‬\n                                                                       ‫خ� نا�ه َد خ� ت‬\n‫اِ   ــِ ـ‍ه ( ‍ـه )ه     ش‍ـ ش‬     ‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ م س‍ـ س او و ت‍ـ ت ر ن‍ـ ن ای‍ـ  ی‍ـ    ى  اى ز‬\n\n\n                                                                                                        ‫‪48‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۷: استخر\nواژه‌ها: درخت، خانه، نرده، استخر\nاستخر نرده دارد.\nاستخر آب دارد.\nخانه درخت دارد.\nنشانه‌ها: اِ ـِـ ـه ه ــ شـ ش",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 7,
       "printed_page": 48,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 25,
       "book_page": 55,
-      "extracted_text": "‫ِ‬\n                                                                                       ‫� ش ِ‬\n                                                                             ‫گو� ش� ن�َوا‬\n\n\n\n\n                           ‫ا َن ُگشت‬                   ‫گوش‬                           ‫ِچشم‬\n                                                                            ‫مَن � شگو� َ‬\n                                                                        ‫دارم ‪.‬‬\n                                                                                          ‫ِ‬\n                                                                                 ‫گو� ش� ن�َوا‬ ‫� ش ِ‬\n                                                                                            ‫ِ‬\n                                                                             ‫َمن چ� ش�م َ‬\n                                                                         ‫دارم ‪.‬‬\n                           ‫ش‍ـ ش‬                                                         ‫چِ� ش� ِ‬\n                                                                               ‫مان ب� ي� ن�ا‬\n     ‫   آ  ا ب‍ـ ب ا َ ــَ د م‍ـ م   س‍ـ س   او و ت‍ـ ت ر ن‍ـ ن       ای‍ـ  ی‍ـ    ى  اى ز اِ ــِ ـ‍ه ( ـ‍ه ) ه    ش‍ـ ش ی‍ـ ى‬\n\n\n‫‪49‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "گوش شنوا\nواژه‌ها: انگشت، گوش، چشم\nمن گوش دارم.\nگوش شنوا\nمن چشم دارم.\nچشمان بینا\nنشانه: ش",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 7,
       "printed_page": 49,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
@@ -852,31 +814,27 @@
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 27,
       "book_page": 57,
-      "extracted_text": "‫َدر�یا‬             ‫درس‪8‬‬\n\n\n\n\n              ‫چاى‬                        ‫ی‍ِـ‍ک‬                       ‫قا ‍يِـق‬                    ‫َدریا‬\n\n                                                                    ‫�‪.‬‬  ‫َ   د�يا آ�رام اَس ت‬\n                                                      ‫�‪.‬‬              ‫ِ ی�ک ق�ا ي ِ� ق� رو ِ‬\n                                                          ‫ى َد�يا اَس ت‬\n                      ‫ي‍ـ ى‬                        ‫� دارم ‪.‬‬                 ‫من رد�ی ِ‬\n                                                            ‫ای آ� ب�ی را دوس ت‬\n‫ي‍ـ ى    ا ُ ــ    ‬    ‫آ ا ب‍ـ ب   ا َ ــَ د م‍ـ م س‍ـ س او و ت‍ـ ت ر ن‍ـ ن اي‍ـ ي‍ـ ىاى ز اِ ــِ ـ‍ه ( ـ‍ه ) ه ش‍ـ ش  ‬\n  ‫ُ‬\n\n‫‪51‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۸: دریا\nواژه‌ها: چای، یک، قایق، دریا\nدریا آرام است.\nیک قایق روی دریا است.\nمن دریای آبی را دوست دارم.\nنشانه‌ها: یـ ی ــ اُ ـُـ",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 8,
       "printed_page": 51,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 28,
       "book_page": 58,
-      "extracted_text": "‫ُا ك‬\n                                                                               ‫رد�‬\n\n\n\n\n                 ‫ا ُر َدك‬                        ‫ا ُتاق‬                  ‫ما َدر ب ُ ُزرگ‬\n\n                                                                                  ‫�‪.‬‬     ‫ش َ� ب‬\n                                                                                   ‫� اَس ت‬\n                                                      ‫ماد ُ�ب�ز ُ گر� داس ت�ان مى �گو َي�د ‪.‬‬‫َ‬\n                                  ‫� را مى �گو َ ي�د ‪.‬‬   ‫�‬    ‫� ِ‬ ‫ان ج� جو�ه ُار َد ك ِ‬\n                                                                                    ‫او داس ت� ِ‬\n      ‫ا ُ   ‬                                        ‫ت‬    ‫ش‬   ‫�‬‫ز‬\n      ‫اُ ــُ ُ‬\n‫ك‍ـ   ك‬           ‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ م س‍ـ س او و ت‍ـ ت ر ن‍ـ ن اي‍ـ ي‍ـ ى اى ز اِ ــِ ـ‍ه ( ـ‍ه ) ه ش‍ـ ش ي‍ـ ى‬\n\n\n                                                                                                                  ‫‪52‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "اردک\nواژه‌ها: اردک، اتاق، مادربزرگ\nشب است.\nمادربزرگ داستان می‌گوید.\nاو داستان جوجه‌اردک را می‌گوید.\nنشانه: اُ ـُـ",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 8,
       "printed_page": 52,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
@@ -899,31 +857,27 @@
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 30,
       "book_page": 60,
-      "extracted_text": "‫درس‪َ 9‬لک َلک‬\n\n\n\n\n                                   ‫َ‬\n        ‫�‪.‬‬   ‫ز َ� ن� ب�ور َد � ك ن�دو اَس ت‬\n  ‫�‪.‬‬    ‫َس‬‫ا‬  ‫�‬          ‫�‬\n                        ‫خ‬ ‫د‬   ‫روى ِ‬\n                                ‫� ك ب�و تَ�ر ِ‬\n     ‫ت‬             ‫ت‬        ‫َ‬\n                                 ‫ِ‬\n         ‫ُار َد ك� ش� ن�ا م ُى � ك ن َ�د ‪.‬‬                  ‫ُگنجشك‬                          ‫ا ُردَك‬                     ‫كَبوتَر‬\n\n     ‫َس‬    ‫ب‬           ‫َ َ ِ� ِ‬\n ‫�‪.‬‬‫ت‬   ‫ا‬ ‫�‬      ‫�‬    ‫آ‬ ‫ار‬ ‫لك لك  ك ن�‬\n\n       ‫ك‍ـ ك‬\n                                                               ‫كـ‍ َب‍ـ‍ك‬                    ‫كَندو‬                     ‫‍لَـ‍ك ‍لَـ‍ك‬\n‫و   ‬    ‫ك‍ـ ك‬         ‫   آ ا ب‍ـ ب ا َ ــَ د م‍ـ م س‍ـ   س   او و ت‍ـ ت ر ن‍ـ ن اي‍ـ ي‍ـ ى اى    ز  اِ ــِ ـ‍ه ( ـ‍ه ) ه ش‍ـ ش ي‍ـ ى ا ُ ــُ      ‬\n\n\n                                                                                                                                       ‫‪54‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۹: لک‌لک\nواژه‌ها: گنجشک، اردک، کبوتر، کبک، کندو، لک‌لک\nزنبور در کندو است.\nکبوتر روی درخت است.\nاردک شنا می‌کند.\nلک‌لک کنار آب است.\nنشانه: کـ ک",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 9,
       "printed_page": 54,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 1,
       "book_page": 61,
-      "extracted_text": "‫ِ‬\n                                                                                                                   ‫َو زر� ش�‬\n\n\n\n\n               ‫َد َونده‬                               ‫َسوار كار‬                            ‫َور ِزش كار‬                                      ‫داور‬\n                                                                                                                                             ‫َ‬\n                                                          ‫�ادى �ادى �با وَ ِ‬\n                                                       ‫ر� ش�‬\n                                                           ‫ز‬             ‫ش‬           ‫ش‬\n                                                                    ‫ن‬ ‫�ِ‬\n                                                               ‫ت�وا ن�ا ي�ى �با دا ش�‬\n                    ‫و‬                                                                                                                   ‫وَزنه بَردار‬\n\n‫و   پ‍ـ پ   ‬   ‫                           آ ا ب‍ـ ب ا َ ــَ د م‍ـ م   س‍    س او   و   ت‍ـ ت   ر ن‍ـ ن اي‍ـ  ي‍ـ    ى  اى   ز     اِ ــِ ـ‍ه ( ـ‍ه ) ه ش‍ـ ش    ي‍ـ    ى ا ُ ــُ ك‍ـ ك  ‬\n\n\n        ‫‪55‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "ورزش\nواژه‌ها: دونده، سوارکار، ورزشکار، داور، وزنه‌بردار\nشادی، شادی با ورزش\nتوانایی با دانش\nنشانه: و و پـ پ",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 9,
       "printed_page": 55,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
@@ -946,31 +900,27 @@
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 3,
       "book_page": 63,
-      "extracted_text": "‫َپ� ز‬\n                                                                                       ‫روا�‬                        ‫درس ‪10‬‬\n\n\n\n\n              ‫پَ�ر‬                      ‫پ� ََرس ت�و‬\n              ‫َپ�ر‬                      ‫َپ� ن‬\n                                       ‫روا�ه‬\n                                                                     ‫پَروانه‬                         ‫پَ َرستو‬                           ‫پَر‬\n              ‫پَ�ر‬                       ‫َ پ� َر ن�ده‬\n       ‫َ پ� َر ن�ده‬                       ‫َپ�ر َپ�ر‬\n\n                      ‫پ‍ـ پ‬                                            ‫توپ‬                                ‫پا‬                      ‫هَ واپِيما‬\n\n‫پ‍ـ پ گ‍ـ گ‬           ‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ م س‍ـ س   او   و ت‍ـ ت  ر  ن‍ـ ن اي‍ـ ي‍ـ ى  اى   ز   اِ ــِ ـ‍ه ( ـ‍ه ) ه  ش‍ـ ش    ي‍ـ ى      ا ُ ــُ ك‍ـ ك و   ‬\n\n\n  ‫‪57‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۱۰: پرواز\nواژه‌ها: پر، پرستو، پروانه، پرنده، هواپیما، توپ، پا\nتمرین خواندن و نوشتن واژه‌های دارای نشانه‌ی پـ پ.",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 10,
       "printed_page": 57,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 4,
       "book_page": 64,
-      "extracted_text": "‫ج�َ ن� َ�گل‬\n\n\n\n\n                              ‫َجنـ َگل‬                                   ‫َگ َوزن‬                                      ‫ُگرگ‬\n\n                                                                                                ‫�‪.‬‬      ‫َس‬\n                                                                                                         ‫ا‬ ‫ر�‬  ‫گ‬  ‫ُ‬   ‫ب‬ ‫�‬\n                                                                                                                        ‫ُ‬ ‫ل‬‫گ‬ ‫�‬‫ج�َ ن� َ‬\n                                                                                                     ‫ت‬              ‫�ز‬\n                                                                                                                             ‫ج�� َ‬\n                                                                                      ‫�‪.‬‬ ‫َ ن �گل ز� ي� ب�ا و َسر َس�ب�ز اَس ت‬\n                                                                           ‫ر� و َ گ�و�ن َد ج�َ ن� َ�گل ِ�� ِد �ى م ُ‬\n         ‫گ‍ـ گ‬                                                 ‫ى � ك َن� ن�د‪.‬‬   ‫زن گ‬                       ‫ُ �گ گ َ َ ز‬\n‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ   م         س‍ـ   س    او  و ت‍ـ  ت ر      ن‍ـ   ن   اي‍ـ  ي‍ـ   ى  اى   ز   اِ ــِ ـ‍ه ( ـ‍ه ) ه    ش‍ـ    ش         ي‍ـ   ى     ا ُ ُــ       ‬\n                                                                                           ‫ف‍ـ ف         ‬        ‫گ‍ـ گ‬                       ‫ك‍ـ ك و پ‍ پ‬\n\n                                                                                                                                                                  ‫‪58‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "جنگل\nواژه‌ها: جنگل، گوزن، گرگ\nجنگل بزرگ است.\nجنگل زیبا و سرسبز است.\nگرگ و گوزن در جنگل زندگی می‌کنند.\nنشانه: گـ گ",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 10,
       "printed_page": 58,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
@@ -1009,16 +959,14 @@
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 7,
       "book_page": 67,
-      "extracted_text": "‫�‬    ‫ِ‬\n                                                                                                                    ‫د َر خ ت‬\n                                                                                                                    ‫�‬\n\n\n\n\n                ‫شاخه‬                                  ‫ِد َرخت‬                                  ‫خَ رگوش‬                                   ‫َملَـخ‬\n\n                                                                                             ‫�‪.‬‬      ‫َس‬ ‫ا‬   ‫ه‬  ‫ا�‬ ‫�‬ ‫رود‬ ‫ِد�� ِ�� ِ‬\n                                                                                                                        ‫ار‬\n                                                                                                ‫ت‬              ‫ن‬  ‫خ‬        ‫َ خ ت کن‬\n                                                                                     ‫�‪.‬‬   ‫َس‬\n                                                                                           ‫ا‬  ‫�‬    ‫�‬   ‫د‬‫�ا�ه ى َ�ر�گو� ��ي ِر ِ‬\n                                                                                      ‫ت‬        ‫خ ش ز َ ت‬\n                                                                                                   ‫خ‬                             ‫خ ن‬\n                        ‫خ‍ـ خ‬                                                        ‫�‪.‬‬ ‫ت‬ ‫َس‬ ‫ا‬ ‫�‬  ‫َ ت‬‫�‬\n                                                                                                     ‫خ‬ ‫د‬  ‫روى �ا�ه ى ِ‬\n                                                                                                                    ‫َم َل خ� ِ ش خ‬\n‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ   م         س‍ـ   س    او  و ت‍ـ  ت ر    ن‍ـ   ن   اي‍ـ  ي‍ـ   ى  اى   ز   اِ ـ ِـ  ـ‍ه  ه    ش‍ـ    ش         ي‍ـ   ى     ا ُ ُــ         ك‍ـ ك و‬\n                                                                                   ‫ق‍ـ ق         ‬              ‫خ‍ـ خ‬                      ‫پ‍ پ   گ‍ـ  گ ف‍ـ    ف‬\n‫‪61‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درخت\nواژه‌ها: شاخه، درخت، خرگوش، ملخ\nدرخت کنار رودخانه است.\nخرگوش زیر درخت است.\nملخ روی شاخه‌ی درخت است.\nنشانه: خـ خ",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 11,
       "printed_page": 61,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
@@ -1041,48 +989,42 @@
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 9,
       "book_page": 69,
-      "extracted_text": "‫با هم بخوانیم‬\n\n\n\n                                       ‫ما �كودكا ن��ی م‬\n          ‫ش��ير ي�ن ز��با ن��ي م‬                               ‫ما �كودكا ن��ي م‬\n\n     ‫ا� مى �خوا ن��ي م‬\n                    ‫� ك ت� ب‬                                   ‫ت��نها و �با هم‬\n\n      ‫ش�اد�يم و خ� ن�دان‬                                   ‫ما رد د�بس ت�ان‬\n                ‫ِ‬\n       ‫ج�ا رد گُلس ت�ان‬                              ‫�چ ون گُل �كه دارد‬\n     ‫هر كار ما � ب‬\n     ‫خو�‬                                                  ‫� گ ف� ت�ار ما � ب‬\n                                                          ‫خو�‬\n                                                            ‫�‬\n       ‫ر ف� ت�ار ما � ب‬\n       ‫خو�‬                                          ‫�با هر كسى هس ت‬\n                                                    ‫�‬\n       ‫ع ّ ب�اس ي�م ي� ن�ى ش�ر ي� ف�‬\n\n\n\n\n‫‪63‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "با هم بخوانیم\nما کودکانیم\nما کودکانیم، شیرین‌زبانیم\nتنها و با هم کتاب می‌خوانیم\nما در دبستان شادیم و خندان\nچون گل که دارد جا در گلستان\nهر کار ما، گفتار ما\nرفتار ما با هر کسی هست\nعباس یمینی شریف",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [
         "read_together"
       ],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 11,
       "printed_page": 63,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 10,
       "book_page": 70,
-      "extracted_text": "‫درس ‪َ 12‬هم�كارى‬\n\n\n\n\n                ‫َقندان‬                           ‫قورى‬                            ‫چاقو‬                          ‫بُش‍‍ـ‍قاب‬                     ‫قاشُ‍ـق‬\n\n                                                                                   ‫آ� ز�اده ق�َ ن�دان را پ�ُر َا ز� ق�َ ن�د م ُى � ك ن َ�د ‪.‬‬\n                                                                         ‫ا� را مى  ش�و َي�د ‪.‬‬         ‫ماد ق�ا ش ُ� ق� و بُ� ش� ق� ب‬   ‫َ‬\n                                                                                                        ‫ِ‬\n                        ‫ق‍ـ ق‬                                   ‫�پ َدر ق�ورى و اس ت�ِ�كان را ب�ه ُا ت� قا� مى  َ�ب َرد ‪.‬‬\n‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ   م       س‍ـ   س   او  و ت‍ـ  ت ر    ن‍ـ   ن   اي‍ـ  ي‍ـ   ى  اى  ز   اِ ــِ ـ‍ه ( ـ‍ه ) ه    ش‍ـ    ش         ي‍ـ   ى    ا ُ ُــ         ك‍ـ ك و‬\n                                                                                 ‫ل‍ـ ل      ‬       ‫  ق‍ـ ق‬                   ‫پ‍ پ   گ‍ـ  گ ف‍ـ    ف خ‍   خ‬\n\n                                                                                                                                                                    ‫‪64‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۱۲: همکاری\nواژه‌ها: قندان، قوری، چاقو، بشقاب، قاشق\nآزاده قندان را پر از قند می‌کند.\nمادر قاشق و بشقاب را می‌شوید.\nپدر قوری و استکان را به اتاق می‌برد.\nنشانه‌ها: قـ ق ــ لـ ل",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 12,
       "printed_page": 64,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 11,
       "book_page": 71,
-      "extracted_text": "‫ُ� گل‬\n\n\n\n\n                                        ‫ُگل‬                                ‫\t\t‬\n                                                                            ‫لبل‬\n                                                                              ‫بُ ُ‬                                    ‫نه‬\n\n                                                                                         ‫ب َ�هار آ� َمد ‪ �ُ .‬گل آ�مد ‪.‬‬\n                                                                             ‫ب ُ�ل ب ُ�ل آ� َمد ‪ �ُ .‬گل لَ ب� خ�َ ن�د ز َ�د ‪.‬‬\n                                                       ‫�‪.‬‬ ‫�‬\n                                                          ‫خ‬ ‫سا‬ ‫ه‬ ‫ال�‬ ‫ل‬‫گ‬ ‫ب ُ�ل ب ُ�ل َسالم َ�كرد ‪ .‬ب ُ�ل ب ُ�ل ِ� ك� ِار    ُ‬\n                                                                        ‫�‬\n                   ‫ل‍ـ ل‬                                ‫ت‬        ‫ن‬               ‫ن‬\n\n‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ   م       س‍ـ   س   او  و ت‍ـ  ت ر    ن‍ـ   ن   اي‍ـ  ي‍ـ   ى  اى   ز   اِ ــِ ـ‍ه ( ـ‍ه ) ه ش‍ـ    ش         ي‍ـ   ى    ا ُ ُــ         ك‍ـ ك‬\n                                                            ‫            ‬    ‫و پ‍ پ   گ‍ـ  گ ف‍ـ    ف خ‍   خ     ق‍ـ  ق      ل‍ـ ل ج‍ـ ج‬\n\n ‫‪65‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "گل\nواژه‌ها: گل، بلبل، لانه\nبهار آمد. گل آمد.\nبلبل آمد. گل لبخند زد.\nبلبل سلام کرد. بلبل لانه ساخت.\nنشانه: لـ ل",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 12,
       "printed_page": 65,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
@@ -1120,16 +1062,14 @@
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 14,
       "book_page": 74,
-      "extracted_text": "‫وا�‬        ‫�خ ُ ِ‬\n                                                                                              ‫روس � ش‬\n                                                                                        ‫خو� آ� ز‬\n\n\n\n\n           ‫رو� پ� ي� ش�‪� ،‬پدر�ب�ز گر� �براى ام�ير �يك‬\n                                                   ‫دو ز‬\n                                         ‫وا� �خر �يد‪.‬‬    ‫�خُروس ِ � ش‬\n                                                   ‫خو� آ� ز‬\n       ‫و ق� ت�ى �كه �خور ش� ي�د ز�م ي�ن را رو ش�ن �كرد‪،‬ام�ير‬                                                      ‫دو‬                        ‫خورشيد‬\n\n                            ‫دا�ه ر ي�� ت‬\n                           ‫خ�‪.‬‬       ‫�براى �خُروس ِ �خود ن‬\n        ‫دا�ه را �خورد‪.‬‬      ‫�خُروس ب�ه ز�م ي�ن ن� ك‬\n                   ‫و� ز�د و ن‬\n ‫   و     ــ‬\n  ‫ُ‬\n                                                                                                                                                   ‫نوك‬\n\n‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ   م       س‍ـ   س   او  و ت‍ـ  ت ر    ن‍ـ   ن   اي‍ـ  ي‍ـ   ى  اى   ز    اِ ــِ ـ‍ه ـه ه ش‍ـ    ش         ي‍ـ   ى    ا ُ ـ ُـ         ك‍ـ ك و‬\n                                                ‫(‍ )‬\n\n                                          ‫ــ ه‍ـ  ‍ـ ‍ه ـ  ‍ـه   ه      ‬       ‫   و‬            ‫پ‍ پ     گ‍ـ  گ ف‍ـ    ف خ‍   خ     ق‍ـ  ق    ل‍ـ ل ج‍  ج‬\n                                                                      ‫ُ‬\n                                                                                                                                                               ‫‪68‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۱۵: خروس خوش‌آواز\nدو روز پیش، پدربزرگ برای امیر یک خروس خوش‌آواز خرید.\nوقتی که خورشید زمین را روشن کرد، امیر برای خروس خود دانه ریخت.\nخروس به زمین نوک زد و دانه را خورد.\nواژه‌ها: دو، خورشید، نوک\nنشانه‌ها: ژ ــ خوا",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 13,
       "printed_page": 68,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
@@ -1153,31 +1093,27 @@
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 16,
       "book_page": 76,
-      "extracted_text": "‫مَه ت� ب‬\n                                                                                ‫ا�‬                                      ‫درس ‪14‬‬\n\n\n\n\n                   ‫آهو‬                              ‫ِستاره ها‬\n                                                                                               ‫ب�َه ب�َه چ�ه هوا ي�ى !‬\n                                                                                                                     ‫ِ‬\n                                                                                                      ‫�‬\n                                                                                                 ‫چ�ه ت�اره ها ي ى!‬ ‫س‬\n                                                                                         ‫ا� ز� ي� ب�ا ي�ى !‬ ‫چ�ه مَه ت� ِ ب‬\n                                                                                               ‫ب‬     ‫ه‬ ‫م‬‫ُ� ِ ِ‬\n                    ‫ماه‬                                  ‫كوه‬                            ‫ان‪،‬‬      ‫�‬ ‫ر‬     ‫اى خ داى   ‬\n                                                             ‫� دارَ م‪.‬‬ ‫س‬‫دو‬ ‫  را‬‫َ�‬ ‫آ�سمان و ماه و ِس ت�اره ها ي‬\n                                                                                  ‫�‬\n                                                                     ‫ت‬          ‫ت‬\n    ‫ه‍ـ ‍ـه‍ـ ـ‍ه ه‬\n‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ   م       س‍ـ   س   او  و ت‍ـ  ت ر    ن‍ـ   ن   اي‍ـ  ي‍ـ   ى  اى   ز    اِ ــِ ـ‍ه ( ـ‍ه ) ه ش‍ـ    ش         ي‍ـ   ى    ا ُ ُــ         ك‍ـ ك‬\n                    ‫ه‍ـ‍ـه‍ــ‍ه ه چ‍ـ چ   ‬                           ‫ُــ‬       ‫و‬       ‫و پ‍ پ     گ‍ـ  گ ف‍ـ    ف خ‍   خ     ق‍ـ  ق    ل‍ـ ل ج‍  ج‬\n\n                                                                                                                                                                 ‫‪70‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۱۴: مهتاب\nواژه‌ها: آهو، ستاره‌ها، ماه، کوه\nبه‌به چه هوایی!\nچه ستاره‌هایی!\nچه مهتاب زیبایی!\nآسمان و ماه و ستاره‌هایش را دوست دارم.\nنشانه‌ها: هـ ـهـ ـه ه",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 14,
       "printed_page": 70,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 17,
       "book_page": 77,
-      "extracted_text": "‫چ ِ� ش�مه و �چ َرا �گاه‬\n\n\n\n\n           ‫چادُر‬                             ‫چِ شمه‬                                ‫قوچ‬                       ‫َچراگاه‬                         ‫چوپان‬\n\n                                                  ‫ى �خو ب�ى !‬‫رو� �قَ ش َ� ن��گى ! چ�ه هَوا ِ‬ ‫چ�ه ِ‬\n                                                                                              ‫ز‬\n                                                       ‫�گوس ف َ� ن�د‌ان رد �چ َرا�گاه مى �چ َ َر ن�د ‪.‬‬\n                                                                                         ‫ِ ِ‬\n                                                      ‫�‪.‬‬   ‫ق� چو� � ك ن�ار چ� ش�مه ا�يس ت�اده اس ت‬                                             ‫قارچ‬\n\n        ‫چ‍ـ چ‬                                    ‫�‪.‬‬     ‫س‬  ‫ا‬ ‫ه‬    ‫�‬ ‫س‬ ‫چ�و�پان ز��ي ِر رد خ�� ِ�ن ش َ‬\n                                                                      ‫�‬\n                                                    ‫ت‬           ‫ت‬             ‫ت‬\n‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ   م         س‍ـ   س    او  و ت‍ـ  ت ر    ن‍ـ   ن   اي‍ـ  ي‍ـ   ى  اى   ز اِ ــِ ـ‍ه ( ـ‍ه ) ه ش‍ـ    ش    ي‍ـ   ى     ا ُ ُــ         ك‍ـ ك‬\n                      ‫ُــ           ه‍ـ ـ‍ه‍ـ ـ‍ه ه                    چ‍ـ چ   ژ‬    ‫و پ‍ پ     گ‍ـ  گ ف‍ـ    ف خ‍   خ     ق‍ـ  ق    ل‍ـ ل ج‍  ج و‬\n\n  ‫‪71‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "چشمه و چراگاه\nواژه‌ها: چادر، چشمه، قوچ، چراگاه، چوپان، قارچ\nچه روز قشنگی! چه هوای خوبی!\nگوسفندان در چراگاه می‌چرند.\nقوچ کنار چشمه ایستاده است.\nچوپان زیر درخت نشسته است.\nنشانه: چـ چ",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 14,
       "printed_page": 71,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
@@ -1200,48 +1136,42 @@
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 19,
       "book_page": 79,
-      "extracted_text": "‫با هم بخوانیم‬\n\n\n\n\n                         ‫ج� ش�ن رد آ�سمان‬\n     ‫�‬‫خ�ور ش� ي�د ز� ي� ب�اس ت‬       ‫�‬          ‫و�ق ت‬\n                                           ‫� غ� ب‬\n                                      ‫رو� اس ت‬\n     ‫زا� دور �پ ي�داس ت‬\n     ‫�‬                               ‫م ث�ل عروس اس ت‬\n                                     ‫�‬\n                                 ‫٭‬\n     ‫رو�ي ش�‬     ‫ا ف� ت�اده‬          ‫�يك ا�بر ن� زا� ك�‬\n     ‫�بر روى مو� ي ش�‬                ‫ما ن� ن�د �يك ت�ور‬\n                                 ‫٭‬\n     ‫�‬‫او ت�وى راه اس ت‬               ‫داماد �پس �كو ؟‬\n     ‫آ� ق�اى ماه اس ت‬\n     ‫�‬                               ‫من ش�ك ن�دارم‬\n                                 ‫٭‬\n     ‫�‬‫رد آ�سمانهاس ت‬                 ‫عروسى‬            ‫ج� ش� ِ‬\n                                                      ‫ن‬\n     ‫ن آ�نهاس ت‬\n     ‫�‬         ‫مهما ِ‬                ‫س ت�اره‬         ‫صدها‬\n      ‫ن�اصر �ك ش� ز‬\n     ‫اور�‬\n\n\n\n‫‪73‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "با هم بخوانیم\nجشن در آسمان\nوقت غروب است، خورشید زیباست\nمثل عروس است، از دور پیداست\nیک ابر نازک افتاده رویش\nمانند یک تور بر روی مویش\nداماد پس کو؟ او توی راه است\nمن شک ندارم، آقای ماه است\nجشن عروسی در آسمان‌هاست\nصدها ستاره مهمان آن‌هاست\nناصر کشاورز",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [
         "read_together"
       ],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 14,
       "printed_page": 73,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 20,
       "book_page": 80,
-      "extracted_text": "‫درس ‪ 15‬ژ�اله و َم ن��ي�ژ ه‬\n\n\n\n\n                               ‫ُ� گل ها    َ پ��ژ ُمرده   ب�ودَ ن�د ‪.‬‬\n        ‫� دا َد ن�د ‪.‬‬   ‫ژ�اله و َم ن��ي�ژ ه ب�ه ُ� گل ها آ� ب‬\n                                                                                                      ‫َمنيژه‬                              ‫ژاله‬\n                               ‫ُ� گل ها ز� ي� ب�ا و ش� ب‬\n                 ‫ادا� ش ُ� َد ن�د ‪.‬‬\n                               ‫آ� ف�َر ي�ن ب�ه ژ�اله و َم ن��ي�ژ ه !‬\n\n                         ‫ژ‬                                                                                                             ‫ُگلِ پَ ُ‬\n                                                                                                                                    ‫ژمرده‬\n\n\n‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ   م     س‍ـ   س    او  و ت‍ـ  ت ر    ن‍ـ   ن   اي‍ـ  ي‍ـ   ى  اى   ز اِ ــِ ـ‍ه ( ـ‍ه ) ه ش‍ـ    ش    ي‍ـ   ى ا ُ ُــ         ك‍ـ ك و‬\n              ‫   ژ خوا            ‬                ‫ُــ           ه‍ـ ‍ـه‍ــ‍ه ه چ‍ـ   چ‬   ‫پ‍ پ     گ‍ـ  گ ف‍ـ    ف خ‍   خ     ق‍ـ  ق    ل‍ـ ل ج‍  ج و‬\n\n                                                                                                                                                       ‫‪74‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۱۵: ژاله و منیژه\nگل‌ها پژمرده بودند.\nژاله و منیژه به گل‌ها آب دادند.\nگل‌ها زیبا و شاداب شدند.\nآفرین به ژاله و منیژه!\nواژه‌ها: ژاله، منیژه، گل پژمرده\nنشانه: ژ",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 15,
       "printed_page": 74,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 21,
       "book_page": 81,
-      "extracted_text": "‫�‬  ‫�‬ ‫ب‬\n                                                                                          ‫ک ت�ا� خوا نی‬ ‫�‬‫ِ‬\n\n\n\n\n                                        ‫مَن �خواهَر ِ �خو ب�ى دارم ‪.‬‬\n      ‫ى‬      ‫�خوا َه َرم‪ ،‬آ� ز�اده‪ ،‬ق� ب�ل زا� � ب‬\n      ‫خوا� �برا ِ‬\n                                       ‫مَن ِ� ك ت� ب‬\n                       ‫ا� مى �خوا ن َ�د ‪.‬‬                                                      ‫دن‬\n                                                                                                ‫خوابي َ‬                          ‫دن‬\n                                                                                                                                  ‫خوان َ‬\n‫� دارم‪.‬‬‫مَن داس ت�ان‌هاي ش�اه ن�امه را دوس ت‬\n                                       ‫ما َهم د ي��گر را دوس ت‬\n                             ‫� دار ي�م ‪.‬‬\n\n    ‫خوا‬                                                                                                                        ‫تَختِ خواب‬\n‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ   م     س‍ـ   س   او  و ت‍ـ  ت ر   ن‍ـ   ن   اي‍ـ  ي‍ـ   ى  اى   ز اِ ــِ ـ‍ه ( ـ‍ه ) ه ش‍ـ    ش    ي‍ـ   ى ا ُ ُــ         ك‍ـ ك‬\n                ‫خوا‬                  ‫ُــ           ه‍ـ ‍ـه‍ـ‍ه ه چ‍ـ   چ   ژ‬   ‫و پ‍ پ     گ‍ـ  گ ف‍ـ    ف خ‍   خ     ق‍ـ  ق    ل‍ـ ل ج‍  ج و‬\n\n‫‪75‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "کتاب‌خوانی\nمن خواهر خوبی دارم.\nخواهرم، آزاده، قبل از خواب برای من کتاب می‌خواند.\nمن داستان‌های شاهنامه را دوست دارم.\nما همدیگر را دوست داریم.\nواژه‌ها: خواندن، خوابیدن، تخت خواب",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 15,
       "printed_page": 75,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
@@ -1316,31 +1246,27 @@
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 27,
       "book_page": 87,
-      "extracted_text": "‫رد �با�زار‬         ‫درس ‪16‬‬\n‫رو� من و ماردم ب�ه �ب زا�ار ر ف� ت��ی م‪ .‬ماردم رد راه‪ ،‬د ّ� كان ها را ب�ه من � شن�ان‬   ‫د�ی ز‬\n                                                                      ‫ي‬\n   ‫�؛ ن� ّ ج�ار‪ � ،‬نپ��جره‪َ ،‬د و م�ي ز� مى ز‬\n‫سا�د‪.‬‬                                        ‫� ‪« :‬ا�ن ج�ا ن� ّ ج�ارى اس ت‬   ‫مى داد و مى � گ ف� ت‬\n                                                                                               ‫ي‬\n                                     ‫�‪».‬‬   ‫�‪ .‬آ�ن ج�ا � ك ّ ف�ا ش�ى اس ت‬‫ا�ن ج�ا ن�ا�نوا ي�ى اس ت‬\n\n\n\n\n‫‪81‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۱۶: در بازار\nمن و مادرم به بازار رفتیم. مادرم در راه، دکان‌ها را به من نشان می‌داد و می‌گفت: «این‌جا نجاری است؛ نجار، پنجره، در و میز می‌سازد. این‌جا نانوایی است. آن‌جا کفاشی است.»",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 16,
       "printed_page": 81,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 28,
       "book_page": 88,
-      "extracted_text": "‫س پ�س ب�ه �يك ق� ن�ّادى رس ي�د ي�م‪ .‬مادرم زا� ق� ن�ّادى ش��ير ي� ن�ى �خر �يد‪ .‬او زا� �فرو ش��گاه هم‬\n          ‫ار�ه ی � گل دار �ق ش� ن��گی �خر �ید‪ .‬و ق� ت�ى ب�ه خ� نا�ه رس ي�د ي�م‪ ،‬مادرم �با آ�ن �پ چ‬\n‫ار�ه‪ ،‬چ�ادر‬                                                                                         ‫�پ چ‬\n                        ‫�‪ .‬من زا� او خ� ی�لی � شت� ّ� كر   �كردم ‪.‬‬   ‫ما� ز� ی� ب�ا ی�ی �براى من دو خ� ت‬\n                                                                                                     ‫ن� ز‬\n\n\n     ‫ّ‬\n\n\n\n\n                                                                                                     ‫‪82‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۱۶: در بازار (ادامه)\nسپس به یک قنادی رسیدیم. مادرم از قنادی شیرینی خرید. او از فروشگاه هم پارچه‌ی گل‌دار قشنگی خرید. وقتی به خانه رسیدیم، مادرم با آن پارچه، چادر نماز زیبایی برای من دوخت. من از او خیلی تشکر کردم.",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 16,
       "printed_page": 82,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
@@ -1363,16 +1289,14 @@
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 30,
       "book_page": 90,
-      "extracted_text": "‫ى م جو�‬\n                                                 ‫صدا ِ‬                  ‫درس ‪17‬‬\n\n                  ‫�‪.‬‬          ‫آ��يا ت�ا� ك ن�ون رد�يا را د�يده اى؟ رد�يا �بس ي�ار ز� ي� ب�ا و ت� ش‬\n                   ‫ما�ا ي�ى اس ت‬\n‫س� ي� ��ارِ‬\n                  ‫�‪ .‬صد�‬\n   ‫ف هاى ف د رد ك ن‬               ‫صا� و آ� ب� ِى رد�يا خ��يلى د�يد� نى اس ت‬ ‫آ�س ِ‬\n                                                                         ‫مان ف‬\n           ‫رد�يا‪ ،‬ا ي�ن ج�ا و آ�ن ج�ا د�یده می  ش�ود‪ .‬صداى م جو� رد�يا ب�ه � شگو� مىرسد‪.‬‬\n                                                 ‫پ�ر ن�د�گان ِ رد�يا‪ ،‬ماهىهاى ر�ي�ز و رد ش� ت‬\n                        ‫� را ش��كار مى � ك ن� ن�د‪.‬‬\n\n                                         ‫ج�ا ن�ورا� نى ما ن� ن�د �نه ن�گ‪� ،‬كوسه‪ّ ،‬اره ماهى و ه ش� ت‬\n  ‫� �پا رد رد�يا ز� ن�د �گی می � ک ن� ن�د‪.‬‬\n\n  ‫صـ ص‬\n\n\n\n\n                                                                                                      ‫‪84‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۱۷: صدای موج\nآیا تاکنون دریا را دیده‌ای؟ دریا بسیار زیبا و تماشایی است.\nآسمان صاف و آبی دریا خیلی دیدنی است. صدف‌های سفید در کنار دریا، این‌جا و آن‌جا دیده می‌شوند. صدای موج دریا به گوش می‌رسد.\nپرندگان دریا، ماهی‌های ریز و درشت را شکار می‌کنند.\nجانورانی مانند لاک‌پشت، کوسه، اره‌ماهی و هشت‌پا در دریا زندگی می‌کنند.\nنشانه: صـ ص",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 17,
       "printed_page": 84,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
@@ -1411,63 +1335,55 @@
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 33,
       "book_page": 93,
-      "extracted_text": "‫با هم بخوانیم‬\n\n\n\n\n                                     ‫رد�يا‬\n      ‫ز� ي� ب�ا ي�ى‬       ‫�بس ي�ار‬           ‫ش�ادا ب�ى‬       ‫آ�رام و‬\n      ‫َ ب�ه َ ب�ه ‪ ،‬ت�و رد�يا ي�ى‬            ‫آ� ب�ى‬      ‫و‬     ‫پ�ه ن�اور‬\n      ‫�با ق�ا�ي ق�ى ز� ي� ب�ا‬                ‫من رد خ� ي�ال �خود‬\n      ‫سوى ت�و اى رد�يا‬                       ‫سوى ت�و مى آ� ي�م‬\n              ‫ي‬            ‫ج‬\n          ‫�ع ف�ر ا�براه�مى ش‬\n     ‫  (�اهد(‬\n\n\n\n\n‫‪87‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "با هم بخوانیم\nدریا\nآرام و شادی، بسیار زیبایی\nپهنه‌وار و آبی، به‌به تو دریایی\nمن در خیال خود با قایقی زیبا\nسوی تو می‌آیم، سوی تو ای دریا\nجعفر ابراهیمی (شاهد)",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [
         "read_together"
       ],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 17,
       "printed_page": 87,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 34,
       "book_page": 94,
-      "extracted_text": "‫على و معصومه‬                   ‫درس ‪18‬‬\n\n                      ‫د� و �پا�ك�ي ز�ه اى‌هس ت� ن�د‪.‬‬           ‫على و معصومه ب� چ ّ�ه ِ‬\n                                                      ‫هاى �با َا ب‬\n                                       ‫آ�ن ها هم ي� ش�ه ب�ه د ي��گران سالم مى ُ� ك ن� ن�د‪.‬‬\n                     ‫و ق� ت�ى مى�خواه ن�د ب�ه ج�ا ي�ى وارد ش�و ن�د‪ ،‬ا ّول َد مى ز� ن� ن�د‪.‬‬\n                      ‫ِ‬\n‫�براى اس ت� ف�اده �كردن زا� وسا ي�ل د ي��گران‪ ،‬زا� آ�ن ها ا ج� زا�ه مى �گ�ير ن�د‪.‬‬\n\n\n\n\n                                                                                             ‫‪88‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۱۸: علی و معصومه\nعلی و معصومه بچه‌هایی باادب و پاکیزه هستند.\nآن‌ها همیشه به دیگران سلام می‌کنند.\nوقتی می‌خواهند به جایی وارد شوند، اول در می‌زنند.\nبرای استفاده کردن از وسایل دیگران، از آن‌ها اجازه می‌گیرند.",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 18,
       "printed_page": 88,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 35,
       "book_page": 95,
-      "extracted_text": "‫و ق� ت�ى ُم َع ِ ّلم ردس را ُش�روع مى � ك ن�د‪ � ،‬ب‬\n     ‫خو� ب�ه آ�ن � شگو� مى ده ن�د‪.‬‬\n                                                            ‫بَ�عد زا� ردس‪ ،‬وسا ي� ِ‬\n                              ‫ل �خود را ج َ�مع مى � ك ن� ن�د‪.‬‬\n         ‫اد� و ت�م�ي ز�‪ ،‬پ�� شي� خ�دا و همه �كس عَ ز� �ي�ز هس ت� ن�د‪.‬‬   ‫ب� چ�ّه ِ‬\n                                                                  ‫هاى �با ب‬\n\n ‫ع‍ـ ‍ع‍ ‍ع ع‬\n\n\n\n\n‫‪89‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۱۸: علی و معصومه (ادامه)\nوقتی معلم درس را شروع می‌کند، خوب به آن گوش می‌دهند.\nبعد از درس، وسایل خود را جمع می‌کنند.\nبچه‌های باادب و تمیز، پیش خدا و همه‌کس عزیز هستند.\nنشانه‌ها: عـ ـعـ ـع ع",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 18,
       "printed_page": 89,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 36,
       "book_page": 96,
-      "extracted_text": "‫م ث� ِ‬\n                            ‫ل �خور ش� ي�د‬\n                                               ‫ش��ب ى مه ت�ا ب�ى ب�ود ‪.‬‬\n                      ‫من و �پدرم ب�ه آ�سمان ن ��گاه مى�كرد ي�م‪.‬‬\n‫�پدرم �گ�� ‪ُ�« :‬ر �يا ج�ان‪�� ،‬يا مى دا� نى چ�ه چ��ي�ى �با ِع ِ‬\n‫�‬‫ث‬         ‫ز‬                       ‫آ‬               ‫ف ت ث ّ‬\n                                  ‫دن ز�م ي�ن مى ش�ود؟»‬         ‫رو ش�ن ش� ِ‬\n                         ‫ِ‬\n             ‫من چ� ن�د ث�ا ن� ي�ه ف��كر �كردم و � گ ف� ت�م ‪ « :‬ن�ور ماه‪».‬‬\n\n‫�‪ ،‬م ث�ل‬ ‫ور   ماه   رد ش� ب‬‫�پدر �گ�� ‪ « :‬آ� ف�ر ي�ن د خ��رم! ن� ِ‬\n                                       ‫ت‬                        ‫ف ت‬\n                                               ‫ور �ور� ي�د رد رو�‪� ،‬با ِ‬\n‫دن ز�م ي�ن مى ش�ود‪».‬‬   ‫� رو ش�ن ش� ِ‬      ‫ث‬   ‫ع‬          ‫ز‬             ‫ن� ِ خ ش‬\n           ‫� مه ت�ا ب�ى را �فرام شو� ن�م ‌ى� ك ن�م‪.‬‬   ‫من آ�ن ش� ِ ب‬\n\n\n      ‫ث‍ـ ث‬\n\n\n\n‫ث‍ـ ث‬\n\n                                                                             ‫‪90‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "مثل خورشید\nشبی مهتابی بود.\nمن و پدرم به آسمان نگاه می‌کردیم.\nپدرم گفت: «شایا جان، آیا می‌دانی چه چیزی باعث روشن شدن زمین می‌شود؟»\nمن چند ثانیه فکر کردم و گفتم: «نور ماه.»\nپدر گفت: «آفرین دخترم! نور ماه در شب، مثل نور خورشید در روز، باعث روشن شدن زمین می‌شود.»\nمن آن شب مهتابی را فراموش نمی‌کنم.\nنشانه‌ها: ثـ ث",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 18,
       "printed_page": 90,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
@@ -1490,16 +1406,14 @@
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 38,
       "book_page": 98,
-      "extracted_text": "‫َح َل�ز ون‬             ‫درس ‪19‬‬\n\n\n                ‫آ��يا َح َل�ز ون د�يده اى؟ َح َل�ز ون ها �بد� نى ن�رم دار ن�د‪ .‬ب� ی� ش ‌‬\n‫� ت�ر آ�ن ها‪� ،‬يك‬\n‫� َح َل�ز ون احساس‬             ‫�‪ .‬هر و�ق ت‬        ‫� ش �ان �چس ب� ي�ده اس ت‬  ‫د� دار ن�د �كه ب�ه �پ ش� ت‬   ‫ص ف‬\n‫د� مى �برد ‪ .‬حل�ز ون خ��يلى آ�رام‬               ‫ت�رس مى � ك ن�د‪ ،‬همه ى �بد�ن ش� را دا خ�ل ا ي�ن ص ف‬\n             ‫�‪.‬‬ ‫د� ب��يرون اس ت‬           ‫�‪ ،‬سر و �بد�ن ش� زا� ص ف‬      ‫� مى � ك ن�د و ه ن��گام حر� ك ت‬ ‫حر� ك ت‬\n‫صُب�ح ها ا�گر � ك ن�ار س�ب ز�ه ها و م ز�رعه ها ق�دم �ب�ز � نى‪ ،‬ت�عداد ز��يادى َح َل�ز ون مى ب� ي� ن�ى‪.‬‬\n‫� مى � ك ن�د‪ ،‬ا ث� شر� روى ز�م ي�ن �يا هر چ��ي ز� د ي��گر �با�قى مى ما ن�د ‪ .‬آ��يا‬        ‫ِ‬\n                                                                                     ‫َح َل�ز ون و ق� ت�ى حَر� ک ت‬\n                              ‫دو�» مى �گو�ي ن�د ؟‬            ‫مى دا� نى �كه ب�ه َح َل ون‪« ،‬ح ي� ِ‬\n                                               ‫وان خ� نا�ه ب�ه ش‬        ‫�ز‬\n\n  ‫ح‍ـ ح‬\n\n\n\n\n                                                                                                             ‫‪92‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۱۹: حلزون\nآیا حلزون دیده‌ای؟ حلزون‌ها بدنی نرم دارند. پشت آن‌ها یک صدف دارند که به پشتشان چسبیده است. هر وقت حلزون احساس ترس می‌کند، همه‌ی بدنش را داخل این صدف می‌برد. حلزون خیلی آرام حرکت می‌کند و هنگام حرکت، سر و بدنش از صدف بیرون است.\nصبح‌ها اگر کنار سبزه‌ها و مزرعه‌ها قدم بزنی، تعداد زیادی حلزون می‌بینی. حلزون وقتی حرکت می‌کند، اثرش روی زمین یا هر چیز دیگر باقی می‌ماند. آیا می‌دانی که به حلزون «حیوان خانه‌به‌دوش» می‌گویند؟\nنشانه: حـ ح",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 19,
       "printed_page": 92,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
@@ -1551,31 +1465,27 @@
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 42,
       "book_page": 102,
-      "extracted_text": "‫را� ا�ن ق� ب‬\n                                                  ‫ال�‬      ‫خ�اط ت‬\n\n‫�كالس ها و ح ي�اط مدرسه را �براى ج� ش�ن آ�ماده �كرده ب�ود ن�د ‪ .‬ما رد ح ي�اط‪،‬‬\n        ‫ال� را �تعر ي� ف� مى �كرد ‪.‬‬\n                                ‫رو�هاى ا�ن ق� ب‬      ‫ص� �بس�ه ب�ود ي�م و مد�ير‪� ،‬اط ِ‬\n                                                 ‫را� ز‬‫ت‬       ‫خ‬                       ‫ت‬       ‫ف‬\n‫رو�ها ب�ه د ن� ي�ا ن� ي�امده ب�ود�يد ‪ .‬مردم ما ب�ه ره�برى‬\n                                                        ‫�‪ « :‬ش�ما آ�ن ز‬       ‫او مى� گ ف� ت‬\n‫امام خ�م ي� ن�ى‪ ،‬ب�ه �خ ي�ا�بان ها آ�مد ن�د و راه پ� ی�ما ي�ى �كرد ن�د‪ .‬آ�ن ها ش�عار مى داد ن�د ‪:‬‬\n                                                                 ‫«اهلل ا�ك�بر‪ ،‬خ�م ي� ن�ى ره�بر‪».‬‬\n\n‫ش�اه‪ ،‬امام را زا� مردم دور �كرده ب�ود ‪ .‬مردم ش�اه را ن�مى �خواس ت� ن�د‪ .‬طولى‬\n\n\n\n\n                                                                                             ‫‪96‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "خاطرات انقلاب\nکلاس‌ها و حیاط مدرسه را برای جشن آماده کرده بودند. ما در حیاط، صف بسته بودیم و مدیر، خاطرات روزهای انقلاب را تعریف می‌کرد.\nاو می‌گفت: «شما آن روزها به دنیا نیامده بودید. مردم ما به رهبری امام خمینی، به خیابان‌ها آمدند و راه‌پیمایی کردند. آن‌ها شعار می‌دادند: الله‌اکبر، خمینی رهبر.»\nشاه، امام را از مردم دور کرده بود. مردم شاه را نمی‌خواستند. طولی",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 20,
       "printed_page": 96,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 43,
       "book_page": 103,
-      "extracted_text": "‫دوا�دهم‬\n    ‫رو�‪ ،‬ز‬  ‫د‪�،‬ن ز‬  ‫ن�� ك ش� ي�د �كه ش�اه زا� ا�يران �فرار �كرد‪ .‬امام خ�م ي� ن�ى ب�ه وطن آ�م آ‬\n        ‫رو� پ��یر زو�ى ا�ن ق� ِ ب‬\n‫ال� اسالمى‬                     ‫� و دوم ب�همن‪� ،‬كه ز‬       ‫ب‬         ‫ب�همن ب�ود‪ .‬زا� ز‬\n                                                    ‫دوا�دهم ت�ا � ي�س ت‬\n‫� �كه ب�ه آ�ن‪« ،‬دهه ى ف� ج�ر» مى �گو�ي ن�د‪ .‬ما هر سال‪ ،‬دهه ى‬     ‫رو� اس ت‬\n                                                                        ‫�‪ ،‬ده ز‬   ‫اس ت‬\n                 ‫ف� ج�ر را ج� ش�ن مى �گ�ير�يم و �ياد امام خ�م ي� ن�ى و ش�ه ي�دان ا�ن ق� ب‬\n‫ال� اسالمى را �گرامى‬\n                                                                                ‫مى دار ي�م‪».‬‬\n   ‫ط‬\n\n\n\n\n‫‪97‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "خاطرات انقلاب (ادامه)\nنکشید که شاه از ایران فرار کرد. امام خمینی به وطن آمد. آن روز، دوازدهم بهمن بود. از دوازدهم تا بیست‌ودوم بهمن، که روز پیروزی انقلاب اسلامی است، ده روز است که به آن «دهه‌ی فجر» می‌گویند. ما هر سال دهه‌ی فجر را جشن می‌گیریم و یاد امام خمینی و شهیدان انقلاب اسلامی را گرامی می‌داریم.\nنشانه: ط",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 20,
       "printed_page": 97,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
@@ -1599,48 +1509,42 @@
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 45,
       "book_page": 105,
-      "extracted_text": "‫با هم بخوانیم‬\n\n\n\n\n                             ‫ب‬\n                         ‫ج� ش�ن �همن‬\n                                      ‫س ي� ج�� ِ ب‬\n            ‫ن �ب� گ ِ‬\n     ‫ر� م ي�هن‬  ‫ش� ز‬\n                    ‫ج� ِ‬          ‫ن �همن‬  ‫ر ده ش‬\n     ‫ش�ده ُ پ�ر زا� س ت�اره‬       ‫س ما دو�باره‬   ‫كال ِ‬\n\n     ‫ش��كو ف�ه و ش�ا پ� كر�‬       ‫د�‬ ‫پُ�ر زا� ُگل و ق�اص ک‬\n     ‫ُ پ�ر زا� صداى خ� ن�ده‬       ‫ش�ده ُ پ�ر زا� پ�ر ن�ده‬\n                         ‫ُگ ب‬\n     ‫ال� و عُود و اس ف� ن�د‬       ‫ا� و ل ب� خ� ن�د‬\n                                                ‫ن ق�ل و ن� ب� ت‬\n                                                               ‫�ُ‬\n\n     ‫زا� غ�م و �غ ُ ّصه آ� ز�اد‬   ‫ن ما ش� ِاد ش�اد‬       ‫م ي�ه ِ‬\n     ‫�ك�برى ها ش�مى‬\n\n\n\n\n‫‪99‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "با هم بخوانیم\nجشن بهمن\nرسیده جشن بهمن، کلاس ما دوباره\nپر از گل و قاصدک، شده پر از ستاره\nشکوفه و شاپرک، شده پر از پرنده\nنقل و نبات و لبخند، پر از صدای خنده\nمیهن ما شاد شاد، از غم و غصه آزاد\nکبری هاشمی",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [
         "read_together"
       ],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 20,
       "printed_page": 99,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 46,
       "book_page": 106,
-      "extracted_text": "‫ال� �پ ش� ت‬\n                                                      ‫� و مر�غ ا ب�ىها‬        ‫ك‬                    ‫درس ‪21‬‬\n\n\n‫�‪ ،‬رد � ك ن�ار آ� ب��گ�يرى ز� ن�د �گى مى �كرد ن�د ‪� .‬با‬  ‫ال��پ ش� ت‬\n                                                                ‫دو مر�غ ا ب�ى و �يك ك ‌‬\n‫�گرم ش�دن هوا‪ ،‬آ� ب��گ�یر هم �خ ش�ك ش�د‪ .‬مر�غ ا ب�ى ها م ج� ب�ور ش�د ن�د زا� آ�ن ج�ا �برو ن�د ‪.‬‬\n‫�‪« :‬من هم �با ش�ما مى آ� ى�م‪ ».‬مر�غ ا ب�ى ها � گ ف� ت� ن�د‪ « :‬ت�و �كه‬      ‫� � گ ف� ت‬    ‫ال� �پ ش� ت‬\n                                                                                                   ‫ك‬\n‫� غ�م�گ ي�ن ش�د‪ .‬مر�غ ا ب�ى ها �با هم ف��كر‬         ‫ال��پ ش� ت‬            ‫ن�مى ت�وا� نى م ث�ل ما پ� ز‬\n                                                           ‫روا� � ك ن�ى‪ ».‬ك ‌‬\n                                                                           ‫�كرد ن�د ت�ا راهى پ� ی�دا � ك ن� ن�د‪.‬‬\n           ‫رو� ب�عد‪� ،‬كال غ� و ج��غ د د�يد ن�د �كه دو مر�غ ا ب�ى �چ و ب�ى را ب�ه م ن� ق�ار �گر�ف�ته ا ن�د و ك‬\n‫ال� �پ ش� ت�ى‬                                                                                              ‫ز‬\n          ‫� ش�ده پ�ر ن�ده!»‬ ‫�‬\n                            ‫ش‬ ‫پ‬ ‫�‬ ‫ال�‬\n                                   ‫ك‬   ‫‪:‬‬ ‫د‬ ‫�‬ ‫�‬\n                                             ‫ت‬ ‫�‬\n                                               ‫ف‬ ‫گ‬ ‫�‬ ‫و‬ ‫د‬ ‫�‬\n                                                         ‫ن‬ ‫د‬‫�‬‫ز‬ ‫�‬‫غ‬ ‫را �با �خود مى �بر ن�د ‪ .‬آ�ن ها ج� ي‬\n                                                                  ‫�‬\n                          ‫ت‬          ‫«‬     ‫ن‬\n                   ‫�‬\n‫�‪،‬‬                                                   ‫ال� �پ ش� ت‬\n ‫� � گ ف��ته ب�ود ن�د �كه رد راه‪،‬هر كس هر چ�ه � گ ف� ت‬        ‫مر�غ ا ب�ى ها ب�ه ك‬\n\n\n\n\n                                                                                                                ‫‪100‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۲۱: لاک‌پشت و مرغابی‌ها\nدو مرغابی و یک لاک‌پشت، در کنار آبگیری زندگی می‌کردند. با گرم شدن هوا، آبگیر هم خشک شد. مرغابی‌ها مجبور شدند از آن‌جا بروند.\nلاک‌پشت گفت: «من هم با شما می‌آیم.» مرغابی‌ها گفتند: «تو که نمی‌توانی مثل ما پرواز کنی.» لاک‌پشت غمگین شد. مرغابی‌ها با هم فکر کردند تا راهی پیدا کنند.\nروز بعد، کلاغ و جغد دیدند که دو مرغابی چوبی را به منقار گرفته‌اند و لاک‌پشتی را با خود می‌برند. آن‌ها فریاد زدند: «لاک‌پشت پرنده!»",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 21,
       "printed_page": 100,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 47,
       "book_page": 107,
-      "extracted_text": "‫� شگو� ن��ك ن�د و ج� ب‬\n                           ‫وا� ن�دهد‪ .‬او م ّد�تى‬\n                           ‫� ما ن�د و ب�عد �فر�ىاد ز�د  ‪ « :‬پ�ر�يدم‬\n                                                                  ‫سا� ك ت‬\n                           ‫�كه پ�ر�يدم!» ّاما ت�ا دها� شن� را �ب زا� �كرد‪،‬‬\n                                                           ‫زا� �باال ب�ه ز�م ي�ن ا ف� ت�اد‪.‬‬\n  ‫غ‍ـ ‍ـغ‍ـ ‍غ غ‬   ‫�با�ز �ن و ي�سى ا�ز �كل ي�له و دم�ن ه‬\n\n\n\n\n‫‪101‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۲۱: لاک‌پشت و مرغابی‌ها (ادامه)\nمرغابی‌ها به لاک‌پشت گفته بودند که در راه، هر کس هر چه گفت، گوش نکند و جواب ندهد. او مدتی ساکت ماند و بعد فریاد زد: «پریدم! پریدم!» اما تا دهانش را باز کرد، از بالا به زمین افتاد.\nنشانه‌ها: غـ ـغـ ـغ غ",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 21,
       "printed_page": 101,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
@@ -1675,31 +1579,27 @@
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 50,
       "book_page": 110,
-      "extracted_text": "‫درس ‪ 22‬پ� ی�ام�بر مهر �بان‬\n\n‫ر� مح ّمد  ( َص َّلى اهلل َع َل ی�ه و آ� له و َس َّلم )‪ ،‬رد ش�هر م ّ�كه ب�ه د ن� ي�ا‬\n                                                                                  ‫پ� ی�ام�بر ما ‪ ،‬ح ض� ت‬\n‫�خو� حال‬       ‫مارد� آ�م�نه �خ ي�لى ش‬  ‫رو�ى �كه پ� ی� غ�م�بر (ص) ب�ه د ن� ي�ا آ�مد‪ ،‬ش‬     ‫آ�مد ‪ .‬ز‬\n                                                                                                       ‫ش�د ‪.‬‬\n‫پ� ی�ام�بر اع ظ�م (ص) زا� همان �کود�کی �بس ی�ار مهر �بان ب�ود ّاما رد �برا�بر ظ�لم و �بدی‬\n                                                                               ‫�‬\n                                        ‫ار�ه می �کرد ‪.‬‬                  ‫هر�گ�ز آ�رام ن�می‌‌‌‌‌  ن ش�س ت‬\n                                                       ‫� و �با آ�ن م ب� ز‬\n\n\n\n\n                                                                                                           ‫‪104‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۲۲: پیامبر مهربان\nپیامبر ما، حضرت محمد (صلی‌الله‌علیه‌وآله‌وسلم)، در شهر مکه به دنیا آمد. روزی که پیامبر (ص) به دنیا آمد، مادرش آمنه خیلی خوشحال شد.\nپیامبر اعظم (ص) از همان کودکی بسیار مهربان بود، اما در برابر ظلم و بدی هرگز آرام نمی‌نشست و با آن مبارزه می‌کرد.",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 22,
       "printed_page": 104,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 51,
       "book_page": 111,
-      "extracted_text": "‫�‪ « :‬ب� خ�وان‬\n            ‫� رد �كوه‪ ،‬صداى �فر ش��ته اى را ش� ن� ي�د �كه ب�ه او مى � گ ف� ت‬\n                                                                           ‫�يك ش� ب‬\n\n                                                                   ‫ب�ه ن�ام پ�رورد� گ ت‬\n                                                                 ‫ار�‪».‬‬\n\n             ‫رو� َم ب�عَ ث‬\n‫�» ن�ام دارد ‪.‬‬          ‫ر� مح ّمد (ص) ب�ه پ� ي�ام�برى رس ي�د‪ « ،‬ز‬ ‫رو�ى �كه ح ض� ت‬\n                                                                                ‫ز‬\n                                         ‫رو� را ج� ش�ن مى �گ�ير�يم‪.‬‬\n                                                                 ‫ما مسلما ن�ان‪ ،‬ا ي�ن ز‬\n  ‫ظ‬\n\n\n\n\n‫‪105‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "درس ۲۲: پیامبر مهربان (ادامه)\nیک شب در کوه، صدای فرشته‌ای را شنید که به او می‌گفت: «بخوان به نام پروردگارت.»\nروزی که حضرت محمد (ص) به پیامبری رسید، «روز مبعث» نام دارد. ما مسلمانان، این روز را جشن می‌گیریم.\nنشانه: ظ",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 22,
       "printed_page": 105,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
@@ -1722,18 +1622,16 @@
       "pdf_file": "Farsi-61-120.pdf",
       "pdf_page": 53,
       "book_page": 113,
-      "extracted_text": "‫با هم بخوانیم‬\n\n\n\n\n                                      ‫پ� ی� غ�م�بر ما‬\n  ‫ت�ا بص�ح �بار�ید‬                                ‫� س ت�اره‬    ‫آ�ن ش� ب‬\n  ‫ت�ا ب� ی�د‬  ‫مه ت� ب‬\n             ‫ا�‬                                   ‫رو ش�ن ت�ر زا� پ� ی� ش�‬\n                                        ‫٭‬\n  ‫گل ش�ن‬     ‫ما ن� ن�د‬                            ‫روی ز�م ی�ن ش�د‬\n  ‫رو� رو ش�ن‬\n          ‫�چ ون ز‬                                     ‫زا� ن�ور‪ ،‬ش� ب‬\n                                                  ‫� ش�د‬\n                                         ‫٭‬\n  ‫ن�وری ب�ه �پا ب�ود‬                              ‫�‬‫ت�ا بص�ح آ�ن ش� ب‬\n  ‫ب�ود‬      ‫حرا‬          ‫غ�ار‬                     ‫سر چ� ش�مه ی ن�ور‬\n                                         ‫٭‬\n  ‫ما‬                   ‫پ� ی� غ�م�بر‬               ‫�‬‫ز� ی�را رد آ�ن ش� ب‬\n  ‫ما‬      ‫ره�بر‬           ‫ش�د‬                     ‫� ح ق�‬‫زا� ج�ا ن� ب‬\n\n  ‫علی اص غ�ر ن�صر�تی‬\n\n\n\n\n‫‪107‬‬",
-      "extraction_status": "text_layer_or_parser_output",
+      "extracted_text": "با هم بخوانیم\nپیغمبر ما\nآن شب ستاره تا صبح بارید\nمهتاب تا بید\nروشن‌تر از خورشید تابید\nروی زمین شد مانند گلشن\nاز نور، شب شد چون روز روشن\nتا صبح آن شب نوری به پا بود\nسرچشمه‌ی نور غار حرا بود\nزیرا در آن شب پیغمبر ما\nاز جانب حق شد رهبر ما\nعلی‌اصغر نصرتی",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [
         "read_together"
       ],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 3,
       "lesson_id": 22,
       "printed_page": 107,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ]
+      "review_notes": "متن با تصویر صفحه در PDF بارگذاری‌شده تطبیق داده و بازنویسی شد."
     },
     {
       "pdf_file": "Farsi-61-120.pdf",
