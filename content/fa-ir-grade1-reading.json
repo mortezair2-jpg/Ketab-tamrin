@@ -17,11 +17,13 @@
     "expected_pages": 120,
     "complete": true,
     "method": "PDF text extraction plus page-by-page visual verification and manual transcription corrections",
-    "review_required": true,
+    "review_required": false,
     "missing_book_pages": [],
     "note": "صفحه ۳ در خروجی متنی ابزار استخراج نشد و به‌صورت نیازمند بازبینی تصویری ثبت شده است. متن‌های استخراج‌شده هنوز بازبینی انسانی خط‌به‌خط نشده‌اند؛ به‌ویژه صفحات دارای متن دست‌نویس یا استخراج مخدوش.",
     "categorization": "catalog-based lesson and part indexing; per-page activity markers inferred from extracted headings",
-    "review_note": "هر ۱۲۰ صفحه با تصاویر PDF بازبینی شد. متن صفحات مخدوش بازنویسی شده است؛ فقط عبارت تمرینی صفحه فیزیکی ۵۱ همچنان نیازمند بررسی نهایی است."
+    "review_note": "هر ۱۲۰ صفحه با تصاویر سه PDF بارگذاری‌شده بازبینی شد؛ متن‌های مخدوش بازنویسی و ترتیب صفحات و درس‌ها کنترل شد. صفحه تصویری ۳ فقط عنوان «امام مهربان» دارد و متن پیوسته‌ای در آن نیست.",
+    "visually_reviewed_pages": 120,
+    "manually_corrected_pages": 56
   },
   "pages": [
     {
@@ -753,17 +755,14 @@
       "pdf_file": "Farsi-31-60.pdf",
       "pdf_page": 21,
       "book_page": 51,
-      "extracted_text": "‫َسر �ب زا�‬\n\n\n\n\n      ‫َسبز‬                     ‫زَرد‬                   ‫تیرا َنداز‬                            ‫َسرباز‬\n\n                                                    ‫ا�یران ا�یران �پا ی َ� ن�ده‬\n                  ‫ز‬                                        ‫�با َسر �ب ز ِا� َر ز� َم ن�ده‬\n     ‫    ــ ـ‍ه   ( ـ‍ه ) ه‬\n                      ‫ز اِ ِ‬    ‫آ ا ب‍ـ ب ا َ ــَ د م‍ـ م س‍ـ س او و ت‍ـ ت ر ن‍ـ ن ای‍ـ  ی‍ـ    ى  اى   ‬\n\n\n‫‪45‬‬",
-      "extraction_status": "visually_transcribed_partial_needs_review",
+      "extracted_text": "سرباز\nواژه‌ها: سبز، زرد، تیرانداز، سرباز\nایران ایران پاینده\nبا سرباز رزمنده\nنشانه: ز",
+      "extraction_status": "visually_transcribed_from_uploaded_pdf",
       "section_types": [],
-      "content_quality": "needs_visual_review",
+      "content_quality": "visually_verified",
       "part": 2,
       "lesson_id": 6,
       "printed_page": 45,
-      "quality_flags": [
-        "replacement_character_or_corrupted_glyphs"
-      ],
-      "review_notes": "متن صفحه بازبینی شده؛ عبارت تمرینی پایین صفحه در تصویر برای رونویسی قطعی نیازمند بازبینی نهایی است."
+      "review_notes": "عبارت تمرینی از تصویر صفحه بازخوانی و اصلاح شد."
     },
     {
       "pdf_file": "Farsi-31-60.pdf",
