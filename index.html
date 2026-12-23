@@ -92,8 +92,9 @@ async function getStoredPageText(n){
  }
  const data=await bookContentPromise;
  const record=(data.pages||[]).find(p=>Number(p.book_page)===Number(n));
- if(!record||record.content_quality==='needs_visual_review'||record.content_quality==='visually_verified_title_only')return '';
+ if(!record||record.content_quality==='needs_visual_review')return '';
  const candidate=String(record.extracted_text||'').trim();
+ if(record.content_quality==='visually_verified_title_only')return candidate;
  return textQuality(candidate).good?candidate:'';
 }
 async function getLessonText(){
